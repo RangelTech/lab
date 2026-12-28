@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shape · Análise de execução</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="shape.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span>
+      Shape <small>Personal</small>
+    </div>
+    <nav class="nav"><a href="#">Alunos</a><a href="#">Treinos</a><a class="on" href="#">Análises</a><a href="#">Agenda</a></nav>
+    <span class="sp"></span>
+    <span class="badge acc"><span class="dot pulse"></span>4 alunos treinando agora</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#d9f99d,#84cc16);color:#1a2e05">CM</span>
+  </header>
+
+  <main class="main grid">
+    <!-- App do aluno -->
+    <section class="col-phone">
+      <div class="phone">
+        <div class="screen app">
+          <div class="island"></div>
+          <div class="status"><span class="num">7:42</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg></span></div>
+          <div class="app-h">
+            <div><div class="app-oi">Bom dia, Marina</div><div class="app-t">Treino B · Pernas</div></div>
+            <div class="anel" id="anel"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="tr"/><circle cx="22" cy="22" r="18" class="pr" id="anelPr"/></svg><span class="num" id="anelN">0/4</span></div>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div class="video-wrap" id="videoWrap">
+            <video id="video" muted playsinline preload="auto"></video>
+            <canvas id="esq"></canvas>
+            <div class="hud-top">
+              <span class="ao-vivo"><span class="dot pulse"></span>IA analisando</span>
+              <span class="fase" id="fase">Pronta</span>
+            </div>
+            <div class="hud-rep"><b class="num" id="repN">0</b><span id="repL">reps</span></div>
+            <div class="hud-nota" id="hudNota" hidden></div>
+            <div class="envio" id="envio"></div>
+            <div class="barra"><i id="barra"></i></div>
+          </div>
+          <div class="reps" id="reps"></div>
+          <div class="dica" id="dica"><span class="ia-s"></span><span id="dicaT">Apoie o celular no chão, de lado, e grave a série inteira.</span></div>
+          <nav class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg>Treino</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Evolução</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg>Dieta</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a></nav>
+          <div class="sheet" id="sheet" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel do personal -->
+    <section class="col-painel">
+      <div class="painel-h">
+        <span class="avatar lg" id="pAv"></span>
+        <div class="grow">
+          <div class="row"><h1 class="h1" id="pNome"></h1><span class="badge" id="pSt"></span></div>
+          <div class="muted" id="pDesc"></div>
+        </div>
+        <div class="seg" id="abas"><button class="on" data-aba="serie">Série ao vivo</button><button data-aba="rel">Relatório do dia</button><button data-aba="alunos">Alunos</button></div>
+      </div>
+      <div class="fila" id="fila"></div>
+
+      <div class="aba" id="aba-serie">
+        <div class="kpis">
+          <div class="card kpi"><span class="up">Repetições</span><b class="num" id="kReps">0</b><small id="kRepsS">da série</small></div>
+          <div class="card kpi"><span class="up">Nota da execução</span><b class="num" id="kNota">–</b><small id="kNotaS">média das reps</small></div>
+          <div class="card kpi"><span class="up" id="kProfL">Profundidade</span><b class="num" id="kProf">–</b><small id="kProfS">ângulo do joelho no fundo</small></div>
+          <div class="card kpi"><span class="up" id="kVelL">Queda de velocidade</span><b class="num" id="kVel">–</b><small id="kVelS">1ª x última subida</small></div>
+        </div>
+        <div class="card grafico">
+          <div class="card-h"><h3 id="gTit">Ângulo do joelho</h3><span class="badge" id="gBadge">quadro a quadro</span><span class="grow"></span><span class="legenda"><i class="l1"></i><span id="gLeg">joelho</span><i class="l2"></i><span id="gRef">paralelo (90°)</span></span></div>
+          <canvas id="graf"></canvas>
+        </div>
+        <div class="baixo">
+          <div class="card tabela">
+            <div class="card-h"><h3>Repetição por repetição</h3><span class="grow"></span><span class="badge mono num" id="tQuadros">0 quadros lidos</span></div>
+            <div class="scroll"><table class="tbl" id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+          </div>
+          <div class="card coach">
+            <div class="card-h"><span class="ia-s"></span><h3 id="cTit">Retorno</h3><span class="grow"></span><span class="badge" id="cBadge">aguardando a série</span></div>
+            <div class="card-b coach-b" id="coach"><div class="vaz">Assim que a série terminar, a IA escreve o retorno com o que corrigir na próxima.</div></div>
+            <div class="coach-f"><button class="btn sm" id="ajustar" disabled>Ajustar carga</button><button class="btn sm pri" id="enviar" disabled>Enviar no WhatsApp</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aba" id="aba-rel" hidden>
+        <div class="rel-grid" id="rel"></div>
+      </div>
+
+      <div class="aba" id="aba-alunos" hidden>
+        <div class="card"><div class="card-h"><h3>Alunos de hoje</h3><span class="grow"></span><span class="badge">38 ativos</span></div>
+          <table class="tbl alunos" id="alunos"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="shape.js"></script>
+</body>
+</html>

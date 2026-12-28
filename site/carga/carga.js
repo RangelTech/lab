@@ -4,7 +4,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { $, $$, h, sleep, num, ICON, toast } from '/assets/lab.js';
-import { CAMINHOES, PARADAS, volumes, montar } from './pack.js';
+import { CAMINHOES, PARADAS, PRODUTOS, volumes, montar } from './pack.js';
+// rota em montagem: 5 entregas já cadastradas, a 6ª é cadastrada na tela
+const rota = PARADAS.slice(0, 5);
 
 const FLOOR = 1.12;           // altura do assoalho do baú
 const G = 9.81, RAIO = 25;    // teste da curva
@@ -218,7 +220,9 @@ async function montarCarga() {
   sair_curva();
   limparCarga();
   $$('.pd').forEach((e) => e.classList.remove('feito'));
-  res = montar(cam);
+  res = montar(cam, volumes(rota));
+  $('#vazio3d').classList.add('off');
+  $('#hud').hidden = false;
   hudCarregando();
   const passo = Math.max(9, Math.min(18, 4200 / res.postos.length));
   res.postos.forEach((p, i) => {
@@ -234,7 +238,7 @@ async function montarCarga() {
   });
   const fim = res.postos.length * passo + 600;
   // rótulos por parada quando a parada termina de cair
-  for (const pr of PARADAS) {
+  for (const pr of rota) {
     const bs = res.postos.filter((p) => p.parada === pr.n);
     if (!bs.length) continue;
     const x0 = Math.min(...bs.map((p) => p.x)), x1 = Math.max(...bs.map((p) => p.x + p.l));
@@ -293,8 +297,8 @@ function hudPronto() {
 }
 
 function listaParadas() {
-  const vs = volumes();
-  $('#paradas').innerHTML = PARADAS.map((p) => {
+  const vs = volumes(rota);
+  $('#paradas').innerHTML = rota.map((p) => {
     const b = vs.filter((v) => v.parada === p.n);
     const kg = b.reduce((a, v) => a + v.kg, 0);
     return `<div class="pd" data-n="${p.n}"><span class="n" style="background:${p.cor}">${p.n}</span>
@@ -317,10 +321,11 @@ function realcar(n) {
 // ---------- Entregas ----------
 let entregando = false;
 async function entregar() {
-  if (!res || entregando || modo !== 'carga') return;
+  if (!res) { toast('Calcule o carregamento primeiro', ICON.alert); return; }
+  if (entregando || modo !== 'carga') return;
   if (res.resumo.naoCoube) { toast('Monte num veículo em que caiba tudo antes de simular as entregas', ICON.alert); return; }
   entregando = true;
-  for (const pr of PARADAS) {
+  for (const pr of rota) {
     const el = $(`.pd[data-n="${pr.n}"]`);
     el.classList.add('hl');
     realcar(pr.n);
@@ -337,7 +342,7 @@ async function entregar() {
     el.classList.remove('hl');
     el.classList.add('feito');
   }
-  toast('6 entregas: nenhuma caixa precisou sair do lugar para pegar outra');
+  toast(`${rota.length} entregas: nenhuma caixa precisou sair do lugar para pegar outra`);
   entregando = false;
 }
 
@@ -363,7 +368,7 @@ function texturaEstrada() {
 const corPeso = (d, dmin, dmax) => new THREE.Color().lerpColors(new THREE.Color('#3b82f6'), new THREE.Color('#ef4444'), Math.min(1, Math.max(0, (d - dmin) / (dmax - dmin))));
 
 function montarCurva() {
-  if (!res || res.resumo.naoCoube) res = montar(CAMINHOES.tq);
+  if (!res || res.resumo.naoCoube) res = montar(CAMINHOES.tq, volumes(rota));
   const c = res.resumo.naoCoube ? CAMINHOES.tq : cam;
   curva.clear();
   const tex = texturaEstrada();
@@ -426,7 +431,7 @@ function sair_curva() {
   tCurva = null;
   truck.visible = true; carga.visible = true; grid.visible = true;
   rotulos.forEach((r) => (r.element.style.display = ''));
-  $('#hud').hidden = false; $('#curvaHud').hidden = true; $('#curvaBaixo').hidden = true; $('#stage').classList.remove('curva');
+  $('#hud').hidden = !res; $('#curvaHud').hidden = true; $('#curvaBaixo').hidden = true; $('#stage').classList.remove('curva');
   $('#btCurva').innerHTML = `${ICON.alert}<span>Teste da curva</span>`;
   voarCamera(new THREE.Vector3(cam.L + 6.2, 5.4, 8.8), new THREE.Vector3(cam.L / 2 - 0.4, 1.5, 0));
 }
@@ -503,11 +508,144 @@ renderer.setAnimationLoop(() => {
   css.render(scene, camera);
 });
 
+// ---------- Calcular (processamento visível) ----------
+let calculando = false;
+async function calcular() {
+  if (calculando || entregando) return;
+  calculando = true;
+  $('#btMontar').classList.remove('pulsa');
+  $('#btMontar').disabled = true;
+  sair_curva();
+  limparCarga();
+  const vs = volumes(rota);
+  const kg = vs.reduce((a, v) => a + v.kg, 0);
+  $('#proc').hidden = false;
+  $('#procL').innerHTML = '';
+  $('#procB').style.width = '0';
+  const etapas = [
+    [`Lendo ${vs.length} volumes de ${rota.length} pedidos`, 520],
+    ['Ordenando pela sequência da rota: última entrega no fundo', 640],
+    ['Separando os frágeis para ir por cima', 560],
+    [`Testando posições no baú do ${cam.nome}`, 1250],
+    [`Conferindo peso por eixo (${num(kg)} kg na rota)`, 620],
+  ];
+  const t0 = performance.now();
+  const tot = etapas.reduce((a, e) => a + e[1], 0);
+  const cont = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / tot);
+    $('#procB').style.width = `${k * 100}%`;
+    $('#procN').textContent = `${num(Math.round(k * vs.length * 37))} posições`;
+  }, 60);
+  for (const [t, ms] of etapas) {
+    const el = h(`<div><span class="spin" style="width:12px;height:12px"></span><span>${t}</span></div>`);
+    $('#procL').appendChild(el);
+    await sleep(ms);
+    el.classList.add('ok');
+    el.querySelector('.spin').outerHTML = ICON.check;
+  }
+  clearInterval(cont);
+  $('#procB').style.width = '100%';
+  $('#procN').textContent = `${num(vs.length * 37)} posições`;
+  $('#procT').textContent = 'Melhor disposição encontrada';
+  await sleep(550);
+  $('#proc').hidden = true;
+  $('#procT').textContent = 'Calculando o carregamento';
+  montarCarga();
+  $('#btMontar').disabled = false;
+  $('#btMontar').querySelector('span').textContent = 'Recalcular';
+  calculando = false;
+}
+
+// ---------- Cadastro de entrega ----------
+const CLIENTES = [
+  { n: 6, nome: 'Conveniência Posto 44', bairro: 'Setor Sul', end: 'Av. 136, 880', janela: '13:30–14:00', cor: '#22d3ee', ultimo: { bebida: 22, galao: 10, biscoito: 8, papel: 4 } },
+  { n: 7, nome: 'Conveniência Vila Rica', bairro: 'Setor Coimbra', end: 'Rua 12, 302', janela: '14:10–14:40', cor: '#f87171', ultimo: { bebida: 12, biscoito: 6, galao: 4 } },
+  { n: 8, nome: 'Supermercado Bom Lar', bairro: 'Setor Pedro Ludovico', end: 'Av. 4ª Radial, 1.150', janela: '14:30–15:30', cor: '#4ade80', ultimo: { arroz: 10, oleo: 8, acucar: 6 } },
+  { n: 9, nome: 'Padaria Conde', bairro: 'Setor Marista', end: 'Rua 1.136, 45', janela: '15:00–15:30', cor: '#facc15', ultimo: { acucar: 8, ovos: 4, oleo: 4 } },
+];
+const CORES = ['#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#f87171', '#4ade80', '#facc15'];
+let cliSel = null, itensNovos = {};
+$('#btNova').innerHTML = `<span style="font-size:18px;line-height:1">+</span><span>Nova entrega</span>`;
+$('#feProd').innerHTML = Object.entries(PRODUTOS).map(([k, p]) => `<option value="${k}">${p.nome}</option>`).join('');
+function abrirForm() {
+  $('#formEnt').hidden = false;
+  $('#btNova').parentElement.hidden = true;
+  cliSel = null; itensNovos = {};
+  $('#feCli').value = '';
+  $('#feInfo').hidden = true;
+  desenharItens();
+  setTimeout(() => $('#feCli').focus(), 50);
+  setTimeout(() => $('#formEnt').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60);
+}
+function fecharForm() { $('#formEnt').hidden = true; $('#btNova').parentElement.hidden = false; $('#feSug').hidden = true; }
+$('#btNova').onclick = abrirForm;
+$('#feX').onclick = fecharForm;
+const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+$('#feCli').addEventListener('input', () => {
+  const bruto = $('#feCli').value.trim();
+  const q = semAcento(bruto);
+  const ja = new Set(rota.map((r) => r.nome));
+  const l = CLIENTES.filter((c) => !ja.has(c.nome) && q && semAcento(c.nome + ' ' + c.bairro).includes(q));
+  $('#feSug').hidden = !l.length;
+  $('#feSug').innerHTML = l.map((c, i) => {
+    const ini = semAcento(c.nome).indexOf(q);
+    const nm = ini >= 0 ? `${c.nome.slice(0, ini)}<mark>${c.nome.slice(ini, ini + q.length)}</mark>${c.nome.slice(ini + q.length)}` : c.nome;
+    return `<button type="button" data-n="${c.n}" class="${i ? '' : 'sel'}">${nm}<small>${c.end} · ${c.bairro}</small></button>`;
+  }).join('');
+});
+$('#feCli').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); const b = $('#feSug button.sel'); if (b && !$('#feSug').hidden) escolher(+b.dataset.n); }
+});
+$('#feSug').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) escolher(+b.dataset.n); });
+async function escolher(n) {
+  cliSel = CLIENTES.find((c) => c.n === n);
+  $('#feCli').value = cliSel.nome;
+  $('#feSug').hidden = true;
+  $('#feInfo').hidden = false;
+  $('#feInfo').innerHTML = `<span class="n" style="background:${CORES[rota.length % CORES.length]}">${rota.length + 1}</span><div>${cliSel.end} · ${cliSel.bairro}<br><span class="muted">recebe ${cliSel.janela} · último pedido puxado</span></div>`;
+  itensNovos = {};
+  desenharItens();
+  for (const [k, q] of Object.entries(cliSel.ultimo)) { await sleep(170); itensNovos[k] = q; desenharItens(k); }
+}
+function desenharItens(novo) {
+  const es = Object.entries(itensNovos);
+  $('#feItens').innerHTML = es.length ? es.map(([k, q]) => `<div class="fe-it${k === novo ? ' novo' : ''}"><span>${PRODUTOS[k].nome}</span><span class="q">${q} un</span><button type="button" data-k="${k}" aria-label="Remover">×</button></div>`).join('') : '<div class="fe-vaz">Escolha o cliente para puxar o pedido</div>';
+  const kg = es.reduce((a, [k, q]) => a + PRODUTOS[k].kg * q, 0), vol = es.reduce((a, [, q]) => a + q, 0);
+  $('#feTot').textContent = es.length ? `${vol} volumes · ${num(kg)} kg` : '';
+  $('#feSalvar').disabled = !(cliSel && es.length);
+}
+$('#feItens').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { delete itensNovos[b.dataset.k]; desenharItens(); } });
+$('#feAdd').onclick = () => {
+  const k = $('#feProd').value, q = Math.max(1, +$('#feQtd').value || 1);
+  itensNovos[k] = (itensNovos[k] || 0) + q;
+  desenharItens(k);
+};
+$('#formEnt').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!cliSel) return;
+  const n = rota.length + 1;
+  const cor = CORES[(n - 1) % CORES.length];
+  const nova = { n, nome: cliSel.nome, bairro: cliSel.bairro, janela: cliSel.janela, cor, itens: { ...itensNovos } };
+  const ex = PARADAS.find((p) => p.n === n);
+  if (ex) Object.assign(ex, nova); else PARADAS.push(nova);
+  MAT[n] = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.55, metalness: 0.04 });
+  MATF[n] = new THREE.MeshStandardMaterial({ map: listrada(cor), roughness: 0.55, metalness: 0.04 });
+  rota.push(PARADAS.find((p) => p.n === n));
+  fecharForm();
+  listaParadas();
+  topoRota();
+  $(`.pd[data-n="${n}"]`).classList.add('entrou');
+  const vols = Object.values(nova.itens).reduce((a, b) => a + b, 0);
+  toast(`Entrega cadastrada: ${nova.nome}, ${vols} volumes`);
+  if (res) $('#btMontar').querySelector('span').textContent = 'Recalcular carregamento';
+  $('#btMontar').classList.add('pulsa');
+});
+
 // ---------- Botões ----------
-$('#btMontar').innerHTML = `${ICON.box}<span>Montar carga</span>`;
+$('#btMontar').innerHTML = `${ICON.box}<span>Calcular carregamento</span>`;
 $('#btEntregar').innerHTML = `${ICON.truck}<span>Simular entregas</span>`;
 $('#btCurva').innerHTML = `${ICON.alert}<span>Teste da curva</span>`;
-$('#btMontar').onclick = montarCarga;
+$('#btMontar').onclick = calcular;
 $('#btEntregar').onclick = entregar;
 $('#btCurva').onclick = entrar_curva;
 $('#cams').addEventListener('click', (e) => {
@@ -516,12 +654,16 @@ $('#cams').addEventListener('click', (e) => {
   $$('#cams button').forEach((x) => x.classList.toggle('on', x === b));
   sair_curva();
   trocarCaminhao(b.dataset.c);
-  montarCarga();
+  if (res) montarCarga();
 });
+function topoRota() {
+  const tot = volumes(rota);
+  $('#rotaTit').textContent = `${rota.length} entregas · ${tot.length} volumes`;
+  $('#rotaSub').textContent = `${num(tot.reduce((a, v) => a + v.kg, 0))} kg · saída 07:00`;
+}
 listaParadas();
-const tot = volumes();
-$('#rotaTit').textContent = `${PARADAS.length} entregas · ${tot.length} volumes`;
-$('#rotaSub').textContent = `${num(tot.reduce((a, v) => a + v.kg, 0))} kg · saída 07:00`;
+topoRota();
 tamanho();
 trocarCaminhao('tq');
-setTimeout(montarCarga, 700);
+$('#btMontar').classList.add('pulsa');
+$('#hud').hidden = true;

@@ -31,6 +31,19 @@
         <div class="muted" id="rotaSub">4.001 kg · saída 07:00</div>
       </div>
       <div class="paradas" id="paradas"></div>
+      <div class="nova-w"><button class="btn ghost nova" id="btNova"></button></div>
+      <form class="card form-ent" id="formEnt" hidden autocomplete="off">
+        <div class="fe-h"><b>Nova entrega</b><button type="button" class="x" id="feX" aria-label="Fechar">×</button></div>
+        <label class="fl">Cliente
+          <div class="ac"><input id="feCli" placeholder="Buscar no cadastro de clientes"><div class="ac-l" id="feSug" hidden></div></div>
+        </label>
+        <div class="fe-cli" id="feInfo" hidden></div>
+        <div class="fl">Itens do pedido</div>
+        <div class="fe-itens" id="feItens"><div class="fe-vaz">Escolha o cliente para puxar o pedido</div></div>
+        <div class="fe-add"><select id="feProd"></select><input id="feQtd" type="number" min="1" value="10"><button type="button" class="btn sm" id="feAdd">Adicionar</button></div>
+        <div class="fe-tot muted" id="feTot"></div>
+        <button class="btn pri" id="feSalvar" disabled>Cadastrar entrega</button>
+      </form>
       <div class="side-sec">
         <div class="up" style="margin-bottom:8px">Veículo</div>
         <div class="seg w100" id="cams"><button data-c="vuc">VUC</button><button data-c="tq" class="on">3/4</button><button data-c="toco">Toco</button></div>
@@ -46,6 +59,12 @@
     </aside>
     <section class="stage" id="stage">
       <div id="cv"></div>
+      <div class="vazio3d" id="vazio3d"><div class="up">Baú vazio</div><div class="v-t">Cadastre as entregas da rota e clique em <b>Calcular carregamento</b></div></div>
+      <div class="proc card" id="proc" hidden>
+        <div class="row"><span class="spin"></span><b id="procT">Calculando o carregamento</b><span class="grow"></span><span class="mono num muted" id="procN"></span></div>
+        <div class="proc-l" id="procL"></div>
+        <div class="bar"><i id="procB"></i></div>
+      </div>
       <div class="hud card" id="hud">
         <div class="hud-h"><span class="up">Carga montada</span><span class="badge" id="hudSt"></span></div>
         <div class="met"><div class="row"><span class="muted grow">Peso</span><b class="num" id="mPeso">—</b></div><div class="bar"><i id="bPeso"></i></div></div>
