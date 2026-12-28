@@ -94,6 +94,7 @@ async function subir() {
     const el = h(`<div class="fl"><span class="ic ${tipo}">${tipo.toUpperCase()}</span><div style="min-width:0"><b style="font-size:13px">${c.nome}</b><div class="arq">${c.arq}</div></div>
       <div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>
       <span class="nota" style="color:${c.ok ? 'var(--acc)' : 'var(--ink-4)'}">${c.ok ? num(c.nota, 1) : '—'}</span></div>`);
+    if (k >= 12) el.style.animation = 'none';
     fx.prepend(el);
     if (fx.children.length > 40) fx.lastElementChild.remove();
     if (c.ok) aptos++;
