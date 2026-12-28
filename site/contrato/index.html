@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fecha Aí · Novo contrato</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="contrato.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 5-4 7-4s2 3 4 3 3-2 5-3"/><path d="M14 4l6 6-8 8H6v-6z"/></svg></span>
+      Fecha Aí
+    </div>
+    <nav class="nav"><a class="on" href="#">Novo contrato</a><a href="#">Contratos</a><a href="#">Modelos</a><a href="#">Assinaturas</a></nav>
+    <span class="sp"></span>
+    <span class="badge acc"><span class="dot"></span>12 contratos em dezembro</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#c7d2fe,#818cf8);color:#1e1b4b">RS</span>
+  </header>
+
+  <main class="main grid">
+    <section class="card chat">
+      <div class="card-h"><span class="ia"></span><h3>Conta o combinado</h3><span style="flex:1"></span><span class="badge">áudio ou texto</span></div>
+      <div class="msgs scroll" id="msgs">
+        <div class="msg bot in">Me conta o que você combinou: com quem, o quê, quanto, como paga e o prazo. Eu escrevo o contrato e mando pra pessoa assinar no celular.</div>
+      </div>
+      <div class="acoes-chat" id="acoesChat"></div>
+      <form class="composer" id="composer">
+        <div class="rec" id="rec" hidden><span class="rec-dot"></span><span class="mono num" id="recT">0:00</span><div class="wave" id="wave"></div></div>
+        <input id="txt" class="grow" autocomplete="off" placeholder="Toque no microfone e fale">
+        <button type="button" class="mic" id="mic" title="Gravar"></button>
+      </form>
+    </section>
+
+    <section class="doc-col">
+      <div class="row" style="margin-bottom:12px">
+        <div class="seg" id="tabs"><button class="on" data-v="doc">Contrato</button><button data-v="cert">Certificado</button></div>
+        <span class="badge" id="docSt">rascunho</span>
+        <span style="flex:1"></span>
+        <button class="btn pri" id="enviar" disabled></button>
+      </div>
+      <div class="paper scroll" id="paper">
+        <div class="vazio"><div class="vazio-i" id="vazioI"></div><b>O contrato aparece aqui</b><span class="muted">Fale o combinado em até 1 minuto.</span></div>
+      </div>
+      <div class="paper scroll" id="cert" hidden></div>
+    </section>
+
+    <section class="lado">
+      <div class="phone" id="phone">
+        <div class="island"></div>
+        <div class="screen" id="tela"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="contrato.js"></script>
+</body>
+</html>
