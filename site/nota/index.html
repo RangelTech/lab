@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nota Aí · Emitir</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="nota.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      Nota Aí
+    </div>
+    <nav class="nav">
+      <a class="on" href="#">Emitir</a><a href="#">Notas</a><a href="#">Clientes</a><a href="#">Regras fiscais</a><a href="#">Relatórios</a>
+    </nav>
+    <span class="sp"></span>
+    <span class="badge ok"><span class="dot"></span>Tabela fiscal v2026.1</span>
+    <div class="empresa">
+      <div class="col" style="gap:0;text-align:right">
+        <b>Pereira Climatização</b>
+        <span class="faint" style="font-size:12px">Lucro presumido · Goiânia/GO</span>
+      </div>
+      <span class="avatar" style="background:linear-gradient(135deg,#a7f3d0,#6ee7b7);color:#064e3b">PC</span>
+    </div>
+  </header>
+
+  <main class="main grid">
+    <!-- Conversa -->
+    <section class="card chat">
+      <div class="card-h">
+        <span class="ia-dot"></span>
+        <h3>Assistente fiscal</h3>
+        <span class="sp" style="flex:1"></span>
+        <span class="badge">fala ou digita</span>
+      </div>
+      <div class="msgs scroll" id="msgs">
+        <div class="msg bot in">
+          Bom dia! Me fala o que você vendeu ou o serviço que fez, que eu preparo a nota. Pode mandar áudio.
+        </div>
+      </div>
+      <div class="sugs" id="sugs">
+        <button data-t="Emite pro João Batista, trezentos reais de manutenção do ar-condicionado">300 de manutenção pro João</button>
+        <button data-t="Nota pra Clínica Sorriso, mil duzentos e cinquenta de instalação de dois splits">1.250 pra Clínica Sorriso</button>
+        <button data-t="Faz uma nota de 180 de higienização pro Marcos Vinícius">180 pro Marcos</button>
+      </div>
+      <form class="composer" id="composer">
+        <div class="rec" id="rec" hidden>
+          <span class="rec-dot"></span><span class="mono num" id="recT">0:00</span>
+          <div class="wave" id="wave"></div>
+        </div>
+        <input id="txt" class="grow" autocomplete="off" placeholder="Ex.: emite pro João, 300 de manutenção">
+        <button type="button" class="mic" id="mic" title="Gravar áudio"></button>
+        <button type="submit" class="btn pri sm send" title="Enviar"></button>
+      </form>
+    </section>
+
+    <!-- Cálculo -->
+    <section class="card motor">
+      <div class="card-h">
+        <h3>Como a nota foi calculada</h3>
+        <span style="flex:1"></span>
+        <span class="badge acc" id="motorStatus">aguardando pedido</span>
+      </div>
+      <div class="card-b steps" id="steps">
+        <div class="step" data-s="1">
+          <div class="step-i">1</div>
+          <div class="grow">
+            <div class="step-t">A IA entende o pedido e monta a ficha</div>
+            <div class="step-d">Só organiza. Não calcula nada.</div>
+            <div class="ficha" id="ficha"></div>
+          </div>
+        </div>
+        <div class="step" data-s="2">
+          <div class="step-i">2</div>
+          <div class="grow">
+            <div class="step-t">Motor de regras calcula os tributos</div>
+            <div class="step-d">Código com tabela versionada. A alíquota vem da tabela, nunca da IA.</div>
+            <div id="regras"></div>
+          </div>
+        </div>
+        <div class="step" data-s="3">
+          <div class="step-i">3</div>
+          <div class="grow">
+            <div class="step-t">Conferência antes de transmitir</div>
+            <div class="step-d">Se uma regra falhar, a nota não sai.</div>
+            <div class="checks" id="checks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nota -->
+    <section class="doc-col">
+      <div class="row" style="margin-bottom:12px">
+        <div class="seg" id="tabs"><button class="on" data-v="nota">Nota</button><button data-v="aud">Auditoria</button></div>
+        <span style="flex:1"></span>
+        <button class="btn pri" id="emitir" disabled></button>
+      </div>
+      <div class="paper" id="paper">
+        <div class="vazio">
+          <div class="vazio-i"></div>
+          <b>A nota aparece aqui</b>
+          <span class="muted">Mande um áudio com o serviço e o valor.</span>
+        </div>
+      </div>
+      <div class="card aud" id="aud" hidden>
+        <div class="card-h"><h3>Trilha de auditoria</h3><span style="flex:1"></span><span class="badge">imutável</span></div>
+        <div class="card-b" id="audList"><span class="muted">Nada registrado ainda.</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="nota.js"></script>
+</body>
+</html>

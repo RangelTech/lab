@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab · Rangel Tech</title>
+<link rel="stylesheet" href="/assets/base.css">
+<style>
+  :root, [data-theme="dark"] { --acc: #8b5cf6; }
+  body { background: radial-gradient(1200px 600px at 20% -10%, #1b1530 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #0f2230 0%, transparent 60%), #07090d; min-height: 100vh; }
+  .top { max-width: 1240px; margin: 0 auto; padding: 56px 28px 28px; }
+  .top h1 { font-size: 40px; letter-spacing: -.035em; font-weight: 650; margin: 14px 0 8px; }
+  .top p { color: var(--ink-3); font-size: 16px; max-width: 620px; margin: 0; }
+  .grid { max-width: 1240px; margin: 0 auto; padding: 8px 28px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .pj { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; text-decoration: none; color: inherit;
+        background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border: 1px solid var(--line); transition: transform .25s var(--ease), border-color .25s, background .25s; overflow: hidden; }
+  .pj:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--c) 55%, var(--line)); background: linear-gradient(180deg, color-mix(in oklab, var(--c) 10%, transparent), rgba(255,255,255,.01)); }
+  .pj::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 180px; height: 180px; border-radius: 50%; background: var(--c); filter: blur(70px); opacity: .18; }
+  .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in oklab, var(--c) 22%, transparent); color: var(--c); }
+  .ic svg { width: 20px; height: 20px; }
+  .pj b { font-size: 16px; letter-spacing: -.01em; }
+  .pj span { color: var(--ink-3); font-size: 13.5px; line-height: 1.45; }
+  .pj .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  .pj .tags i { font-style: normal; font-size: 11.5px; color: var(--ink-2); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></span>Rangel Tech <small>· Lab</small></div>
+    <h1>Projetos</h1>
+    <p>Sistemas com IA, visão computacional e 3D. Abra um projeto e use como se fosse seu.</p>
+  </header>
+  <main class="grid" id="grid"></main>
+<script type="module">
+const P = [
+  ['/nota/', 'Nota Aí', 'Fala o serviço por áudio e a nota sai com CBS e IBS calculados por regra, com trilha de auditoria.', '#10b981', ['Reforma tributária', 'NFS-e'], '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>'],
+  ['/carga/', 'Carga Certa', 'Monta o baú em 3D por ordem de entrega, peso e fragilidade. Calcula eixo e testa a curva.', '#f97316', ['3D', 'Logística'], '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>'],
+];
+document.getElementById('grid').innerHTML = P.map(([href, nome, desc, c, tags, ic]) => `
+  <a class="pj in" href="${href}" style="--c:${c}">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>
+    <b>${nome}</b><span>${desc}</span>
+    <div class="tags">${tags.map((t) => `<i>${t}</i>`).join('')}</div>
+  </a>`).join('');
+</script>
+</body>
+</html>
