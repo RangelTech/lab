@@ -34,6 +34,13 @@
       <div class="nova-w"><button class="btn ghost nova" id="btNova"></button></div>
       <form class="card form-ent" id="formEnt" hidden autocomplete="off">
         <div class="fe-h"><b>Nova entrega</b><button type="button" class="x" id="feX" aria-label="Fechar">×</button></div>
+        <div class="fe-ia">
+          <div class="row" style="gap:8px"><span class="ia-tag">IA</span><b style="font-size:12.5px">Cole o pedido que chegou</b><span class="grow"></span><span class="muted" style="font-size:11.5px">WhatsApp ou e-mail</span></div>
+          <div class="fe-msg" id="feMsg" contenteditable="true" data-ph="Ex.: manda 22 caixas de refri e 10 galões pro Posto 44"></div>
+          <div class="fe-log" id="feLog"></div>
+          <button type="button" class="btn sm pri" id="feLer"></button>
+        </div>
+        <div class="fe-ou"><span>ou cadastre na mão</span></div>
         <label class="fl">Cliente
           <div class="ac"><input id="feCli" placeholder="Buscar no cadastro de clientes"><div class="ac-l" id="feSug" hidden></div></div>
         </label>
@@ -59,9 +66,9 @@
     </aside>
     <section class="stage" id="stage">
       <div id="cv"></div>
-      <div class="vazio3d" id="vazio3d"><div class="up">Baú vazio</div><div class="v-t">Cadastre as entregas da rota e clique em <b>Calcular carregamento</b></div></div>
+      <div class="vazio3d" id="vazio3d"><div class="up">Baú vazio</div><div class="v-t">Cadastre as entregas da rota e clique em <b>Calcular com a IA</b>. Ela decide onde vai cada caixa.</div></div>
       <div class="proc card" id="proc" hidden>
-        <div class="row"><span class="spin"></span><b id="procT">Calculando o carregamento</b><span class="grow"></span><span class="mono num muted" id="procN"></span></div>
+        <div class="row"><span class="ia-tag">IA</span><span class="spin"></span><b id="procT">A IA está calculando o carregamento</b><span class="grow"></span><span class="mono num muted" id="procN"></span></div>
         <div class="proc-l" id="procL"></div>
         <div class="bar"><i id="procB"></i></div>
       </div>
@@ -73,6 +80,7 @@
         <div class="met"><div class="row"><span class="muted grow">Eixo traseiro</span><b class="num" id="mT">—</b></div><div class="bar"><i id="bT"></i></div></div>
         <div class="kv"><span>Centro de gravidade</span><b class="num" id="mCg">—</b></div>
         <div class="chips" id="chips"></div>
+        <div class="ia-nota hud-ia" id="hudIa" hidden><span class="ia-tag">IA</span><span id="hudIaT"></span></div>
       </div>
       <div class="curva-hud" id="curvaHud" hidden>
         <div class="vel"><b class="num" id="cVel">0</b><span>km/h</span></div>

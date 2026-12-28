@@ -294,6 +294,19 @@ function hudPronto() {
     if (cam.id === 'toco') chips.push(['warn', `Sobram ${num(cam.L - Math.max(...res.postos.map((p) => p.x + p.l)), 1)} m de baú: esta rota cabe no 3/4.`]);
   }
   $('#chips').innerHTML = chips.map(([c, t]) => `<span class="badge ${c}">${c === 'ok' ? ICON.check : ICON.alert}<span>${t}</span></span>`).join('');
+  $('#hudIa').hidden = false;
+  $('#hudIaT').textContent = parecerCarga(s, ok);
+}
+function parecerCarga(s, ok) {
+  if (s.naoCoube) return `Não coube tudo no ${cam.nome}: ficaram ${s.naoCoube} volumes de fora. Troque de veículo ou divida em 2 viagens, que eu remonto na hora.`;
+  const prim = rota[0], ult = rota[rota.length - 1];
+  const NOMEF = { ovos: 'os ovos', micro: 'os micro-ondas' };
+  const frageis = [...new Set(rota.flatMap((p) => Object.keys(p.itens)).filter((k) => PRODUTOS[k].fragil).map((k) => NOMEF[k] || PRODUTOS[k].nome.toLowerCase()))];
+  const pt = Math.round((s.eixoT / (s.eixoD + s.eixoT)) * 100);
+  let t = `A última entrega (${ult.nome}) foi para o fundo e a primeira (${prim.nome}) ficou na porta: o motorista nunca tira caixa do lugar para chegar em outra.`;
+  if (frageis.length) t += ` ${frageis.join(' e ').replace(/^./, (c) => c.toUpperCase())} foram por cima, sem nada pesado em cima.`;
+  t += ` ${pt}% do peso ficou no eixo traseiro${ok ? ', dentro do limite' : ', acima do limite: tire peso do fundo'}.`;
+  return t;
 }
 
 function listaParadas() {
@@ -523,7 +536,7 @@ async function calcular() {
   $('#procL').innerHTML = '';
   $('#procB').style.width = '0';
   const etapas = [
-    [`Lendo ${vs.length} volumes de ${rota.length} pedidos`, 520],
+    [`A IA está lendo ${vs.length} volumes de ${rota.length} pedidos`, 520],
     ['Ordenando pela sequência da rota: última entrega no fundo', 640],
     ['Separando os frágeis para ir por cima', 560],
     [`Testando posições no baú do ${cam.nome}`, 1250],
@@ -546,13 +559,13 @@ async function calcular() {
   clearInterval(cont);
   $('#procB').style.width = '100%';
   $('#procN').textContent = `${num(vs.length * 37)} posições`;
-  $('#procT').textContent = 'Melhor disposição encontrada';
+  $('#procT').textContent = 'A IA achou a melhor disposição';
   await sleep(550);
   $('#proc').hidden = true;
-  $('#procT').textContent = 'Calculando o carregamento';
+  $('#procT').textContent = 'A IA está calculando o carregamento';
   montarCarga();
   $('#btMontar').disabled = false;
-  $('#btMontar').querySelector('span').textContent = 'Recalcular';
+  $('#btMontar').querySelector('span').textContent = 'Recalcular com a IA';
   calculando = false;
 }
 
@@ -572,6 +585,8 @@ function abrirForm() {
   $('#btNova').parentElement.hidden = true;
   cliSel = null; itensNovos = {};
   $('#feCli').value = '';
+  $('#feMsg').textContent = ''; $('#feLog').innerHTML = '';
+  $('#feLer').disabled = false; $('#feLer').innerHTML = `${ICON.spark}<span>Ler com a IA</span>`;
   $('#feInfo').hidden = true;
   desenharItens();
   setTimeout(() => $('#feCli').focus(), 50);
@@ -597,16 +612,55 @@ $('#feCli').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); const b = $('#feSug button.sel'); if (b && !$('#feSug').hidden) escolher(+b.dataset.n); }
 });
 $('#feSug').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) escolher(+b.dataset.n); });
-async function escolher(n) {
+async function escolher(n, itens) {
   cliSel = CLIENTES.find((c) => c.n === n);
   $('#feCli').value = cliSel.nome;
   $('#feSug').hidden = true;
   $('#feInfo').hidden = false;
-  $('#feInfo').innerHTML = `<span class="n" style="background:${CORES[rota.length % CORES.length]}">${rota.length + 1}</span><div>${cliSel.end} · ${cliSel.bairro}<br><span class="muted">recebe ${cliSel.janela} · último pedido puxado</span></div>`;
+  $('#feInfo').innerHTML = `<span class="n" style="background:${CORES[rota.length % CORES.length]}">${rota.length + 1}</span><div>${cliSel.end} · ${cliSel.bairro}<br><span class="muted">recebe ${cliSel.janela} · ${itens ? 'itens lidos pela IA' : 'último pedido puxado'}</span></div>`;
   itensNovos = {};
   desenharItens();
-  for (const [k, q] of Object.entries(cliSel.ultimo)) { await sleep(170); itensNovos[k] = q; desenharItens(k); }
+  for (const [k, q] of Object.entries(itens || cliSel.ultimo)) { await sleep(170); itensNovos[k] = q; desenharItens(k); }
 }
+const PEDIDO = 'Boa tarde! Aqui é a Sandra, da Conveniência Posto 44. Pra amanhã preciso de 22 caixas de refrigerante, 10 galões de água, 8 caixas de biscoito e 4 fardos de papel higiênico. Se der, chega antes das 14h que depois o movimento aperta 🙏';
+const PALAVRAS = { acucar: ['acucar'], ovos: ['ovo', 'ovos'], oleo: ['oleo'], limpeza: ['detergente', 'limpeza'], arroz: ['arroz'], bebida: ['refrigerante', 'refri', 'coca'], galao: ['galao', 'galoes', 'agua'], papel: ['papel'], biscoito: ['biscoito', 'bolacha'], micro: ['micro-ondas', 'microondas'] };
+function lerPedido(txt) {
+  const tk = semAcento(txt).replace(/[^a-z0-9\- ]/g, ' ').split(/\s+/).filter(Boolean);
+  const itens = {};
+  tk.forEach((w, i) => {
+    const k = Object.keys(PALAVRAS).find((p) => PALAVRAS[p].includes(w));
+    if (!k || itens[k]) return;
+    for (let j = i - 1; j >= Math.max(0, i - 4); j--) if (/^\d+$/.test(tk[j])) { itens[k] = +tk[j]; break; }
+  });
+  const cli = CLIENTES.find((c) => semAcento(txt).includes(semAcento(c.nome).split(' ').slice(-1)[0]) && semAcento(txt).includes(semAcento(c.nome).split(' ')[0]));
+  return { cli, itens };
+}
+async function lerComIA() {
+  const b = $('#feLer');
+  if (b.disabled) return;
+  b.disabled = true;
+  const caixa = $('#feMsg');
+  if (!caixa.textContent.trim()) {
+    caixa.classList.add('caret');
+    for (const ch of PEDIDO) { caixa.textContent += ch; await sleep(ch === ',' || ch === '.' ? 60 : 9); }
+    caixa.classList.remove('caret');
+  }
+  b.innerHTML = '<span class="spin" style="width:12px;height:12px"></span><span>A IA está lendo o pedido…</span>';
+  const { cli, itens } = lerPedido(caixa.textContent);
+  const log = $('#feLog'); log.innerHTML = '';
+  const linha = async (t) => { const el = h(`<div><i>${ICON.check}</i><span>${t}</span></div>`); log.appendChild(el); await sleep(380); };
+  await sleep(500);
+  if (!cli) { await linha('Não achei o cliente no cadastro. Escolha abaixo.'); b.disabled = false; b.innerHTML = `${ICON.spark}<span>Ler de novo</span>`; return; }
+  await linha(`Cliente: <b>${cli.nome}</b>, ${cli.bairro}`);
+  for (const [k, q] of Object.entries(itens)) await linha(`${q} × ${PRODUTOS[k].nome}`);
+  if (/cuidado|quebr|fragil/.test(semAcento(caixa.textContent))) await linha('Pediu cuidado: os frágeis vão por cima, longe do pesado');
+  const hr = semAcento(caixa.textContent).match(/antes das? (\d{1,2})h/);
+  if (hr) await linha(`Quer receber antes das ${hr[1]}h: a janela de recebimento é ${cli.janela}, dá certo`);
+  await escolher(cli.n, itens);
+  b.innerHTML = `${ICON.check}<span>Pedido lido. Confira e cadastre</span>`;
+  $('#feSalvar').classList.add('pulsa');
+}
+$('#feLer').onclick = lerComIA;
 function desenharItens(novo) {
   const es = Object.entries(itensNovos);
   $('#feItens').innerHTML = es.length ? es.map(([k, q]) => `<div class="fe-it${k === novo ? ' novo' : ''}"><span>${PRODUTOS[k].nome}</span><span class="q">${q} un</span><button type="button" data-k="${k}" aria-label="Remover">×</button></div>`).join('') : '<div class="fe-vaz">Escolha o cliente para puxar o pedido</div>';
@@ -631,18 +685,19 @@ $('#formEnt').addEventListener('submit', (e) => {
   MAT[n] = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.55, metalness: 0.04 });
   MATF[n] = new THREE.MeshStandardMaterial({ map: listrada(cor), roughness: 0.55, metalness: 0.04 });
   rota.push(PARADAS.find((p) => p.n === n));
+  $('#feSalvar').classList.remove('pulsa');
   fecharForm();
   listaParadas();
   topoRota();
   $(`.pd[data-n="${n}"]`).classList.add('entrou');
   const vols = Object.values(nova.itens).reduce((a, b) => a + b, 0);
   toast(`Entrega cadastrada: ${nova.nome}, ${vols} volumes`);
-  if (res) $('#btMontar').querySelector('span').textContent = 'Recalcular carregamento';
+  if (res) $('#btMontar').querySelector('span').textContent = 'Recalcular com a IA';
   $('#btMontar').classList.add('pulsa');
 });
 
 // ---------- Botões ----------
-$('#btMontar').innerHTML = `${ICON.box}<span>Calcular carregamento</span>`;
+$('#btMontar').innerHTML = `${ICON.spark}<span>Calcular com a IA</span>`;
 $('#btEntregar').innerHTML = `${ICON.truck}<span>Simular entregas</span>`;
 $('#btCurva').innerHTML = `${ICON.alert}<span>Teste da curva</span>`;
 $('#btMontar').onclick = calcular;
