@@ -26,7 +26,7 @@ html, body { overflow: hidden; }
 .dica { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; padding: 9px 16px; border-radius: 999px; font-size: 13px; color: var(--ink-2); transition: opacity .3s; }
 .dica.fora { opacity: 0; }
 
-.painel { position: absolute; right: 18px; top: 78px; bottom: 18px; width: 420px; border-radius: 18px; display: flex; flex-direction: column; overflow: auto; }
+.painel { position: absolute; right: 18px; top: 78px; max-height: calc(100vh - 96px); width: 420px; border-radius: 18px; display: flex; flex-direction: column; overflow: auto; }
 .pn-ia { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .pn-h { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .perg { padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.5; outline: none; min-height: 72px; }
