@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raio-X Local · nota do perfil da empresa</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="google.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
+      Raio-X Local <small>nota do perfil da sua empresa nas buscas e no mapa</small>
+    </div>
+    <nav class="nav"><button class="on">Raio-X</button><button>Avaliações</button><button>Concorrentes</button><button>Relatórios</button></nav>
+    <span class="sp"></span>
+    <span class="badge"><span class="dot" style="color:var(--ok)"></span>34 perfis analisados em dezembro</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#bae6fd,#38bdf8);color:#082f49">LR</span>
+  </header>
+
+  <main class="main">
+    <div class="g">
+      <!-- coluna esquerda: busca e perfil -->
+      <div class="col-l">
+        <section class="card busca">
+          <div class="up">Qual empresa?</div>
+          <div class="campo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" autocomplete="off" placeholder="Nome da empresa e cidade">
+          </div>
+          <div class="sug" id="sug" hidden></div>
+          <button class="btn pri lg w" id="btRx" disabled></button>
+        </section>
+
+        <section class="card perfil" id="perfil" hidden>
+          <div class="pf-capa"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="3.2"/><circle cx="17" cy="14" r="3.2"/><path d="M10.2 14h3.6M3.8 13 5 8.5M20.2 13 19 8.5"/></svg></div></div>
+          <div class="pf-b">
+            <b class="pf-n">Ótica Visão Clara</b>
+            <div class="pf-av"><span class="estrelas" id="pfEst"></span><b>4,1</b><span class="muted">(47 avaliações)</span></div>
+            <div class="muted pf-cat" id="pfCat">Loja · Setor Bueno</div>
+            <div class="pf-l"><span>Endereço</span><b>Av. T-4, 1.230 · Setor Bueno, Goiânia</b></div>
+            <div class="pf-l"><span>Horário</span><b>seg a sex 8h–19h · sáb 8h–13h</b></div>
+            <div class="pf-l"><span>Telefone</span><b>(62) 3241-7788</b></div>
+            <div class="pf-l"><span>Site</span><b class="falta">não tem</b></div>
+          </div>
+        </section>
+
+        <section class="card conc" id="conc" hidden>
+          <div class="card-h"><h3>Busca por "ótica perto de mim"</h3><span class="sp"></span><span class="badge" id="concPos">7º lugar</span></div>
+          <div class="conc-l" id="concL"></div>
+        </section>
+      </div>
+
+      <!-- centro: nota e itens -->
+      <section class="card centro">
+        <div class="vazio" id="vazio">
+          <div class="vz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div>
+          <b>Digite o nome de uma empresa</b>
+          <span class="muted">A IA abre o perfil público, lê todas as avaliações, confere cada item que conta para aparecer na busca e no mapa e compara com os concorrentes da região. Depois escreve a correção de cada um.</span>
+        </div>
+
+        <div class="lendo" id="lendo" hidden>
+          <div class="ld-h"><span class="ia-tag">IA</span><span class="spin"></span><b id="ldT">A IA está abrindo o perfil</b><span class="sp"></span><span class="mono num muted" id="ldN"></span></div>
+          <div class="bar"><i id="ldB"></i></div>
+          <div class="ld-l" id="ldL"></div>
+        </div>
+
+        <div class="res" id="res" hidden>
+          <div class="hero">
+            <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="g-bg"/><circle cx="60" cy="60" r="52" class="g-fg" id="gFg"/></svg>
+              <div class="g-c"><b id="gL">–</b><span class="mono num" id="gN">0</span></div></div>
+            <div class="hero-t">
+              <div class="row" style="gap:8px"><span class="ia-tag">IA</span><span class="up" style="margin:0">nota do perfil</span></div>
+              <h2 id="heroT">Nota vermelha: o perfil perde cliente todo dia</h2>
+              <p class="muted" id="heroS"></p>
+              <div class="row hero-a">
+                <button class="btn pri" id="btTudo"></button>
+                <span class="muted" id="prevT" style="font-size:12.5px"></span>
+              </div>
+            </div>
+          </div>
+          <div class="itens scroll" id="itens"></div>
+        </div>
+      </section>
+
+      <!-- direita: avaliações -->
+      <section class="card avals" id="avals">
+        <div class="card-h"><h3>Avaliações</h3><span class="badge" id="avSt">—</span><span class="sp"></span></div>
+        <div class="av-top" id="avTop" hidden>
+          <div class="ia-nota"><span class="ia-tag">IA</span><span id="avIa"></span></div>
+          <button class="btn pri w" id="btResp"></button>
+        </div>
+        <div class="av-l scroll" id="avL"><div class="av-vz">As avaliações aparecem aqui depois do raio-X.</div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="module" src="google.js"></script>
+</body>
+</html>
