@@ -84,13 +84,13 @@ async function subir() {
     await sleep(30);
   }
   $('#drop').hidden = true; $('#lendo').hidden = false;
-  $('#st').className = 'badge acc'; $('#st').innerHTML = '<span class="dot pulse"></span>lendo currículos';
+  $('#st').className = 'badge acc'; $('#st').innerHTML = '<span class="dot pulse"></span>a IA está lendo os currículos';
   const fx = $('#fluxo');
   let aptos = 0;
   for (const [k, c] of CAND.entries()) {
     const tipo = c.arq.endsWith('.jpg') ? 'img' : c.arq.endsWith('.docx') ? 'doc' : 'pdf';
     const tags = [`${c.idade} anos`, `${c.bairro} · ${num(c.km, 1)} km`, exp(c)];
-    if (tipo === 'img') tags.unshift('foto lida');
+    if (tipo === 'img') tags.unshift('IA leu a foto');
     const el = h(`<div class="fl"><span class="ic ${tipo}">${tipo.toUpperCase()}</span><div style="min-width:0"><b style="font-size:13px">${c.nome}</b><div class="arq">${c.arq}</div></div>
       <div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>
       <span class="nota" style="color:${c.ok ? 'var(--acc)' : 'var(--ink-4)'}">${c.ok ? num(c.nota, 1) : '—'}</span></div>`);
@@ -103,7 +103,7 @@ async function subir() {
     $('#lendoB').style.width = `${((k + 1) / 200) * 100}%`;
     await sleep(k < 12 ? 120 : 26);
   }
-  for (const t of ['Conferindo o que é obrigatório', 'Dando nota em cada requisito', 'Montando o ranking']) {
+  for (const t of ['A IA está conferindo o que é obrigatório', 'A IA está dando nota em cada requisito', 'A IA está montando o ranking']) {
     $('#lendoT').textContent = t; await sleep(650);
   }
   ranking();
@@ -116,7 +116,7 @@ function ranking() {
   st.sel = new Set(ord.slice(0, 12).map((c) => c.i));
   $('#lendo').hidden = true; $('#rank').hidden = false;
   const req = REQ.filter((r) => r.peso);
-  $('#tab thead').innerHTML = `<tr><th>#</th><th>Candidato</th><th>Experiência</th><th>Por requisito</th><th class="r">Nota</th><th></th></tr>`;
+  $('#tab thead').innerHTML = `<tr><th>#</th><th>Candidato</th><th>Experiência</th><th>Por requisito</th><th class="r">Nota da IA</th><th></th></tr>`;
   $('#tab tbody').innerHTML = ord.map((c) => `<tr data-i="${c.i}" class="${st.sel.has(c.i) ? 'top' : ''} ${c.ok ? '' : 'fora'}">
     <td class="pos">${c.pos}</td>
     <td><div class="nome">${av(c)}<div><b>${c.nome}</b><small>${c.bairro} · ${num(c.km, 1)} km · ${c.idade} anos</small></div></div></td>
@@ -130,10 +130,10 @@ function ranking() {
     gaveta(c);
   });
   const aptos = CAND.filter((c) => c.ok).length;
-  $('#st').className = 'badge ok'; $('#st').textContent = `${aptos} atendem o obrigatório · os 12 melhores já estão marcados`;
+  $('#st').className = 'badge ok'; $('#st').textContent = `${aptos} atendem o obrigatório · a IA marcou os 12 melhores`;
   botao();
   $('#btChamar').hidden = false; $('#btChamar').classList.add('pulsa');
-  toast(`200 currículos lidos em ${num(8.4, 1)} s. ${aptos} atendem o que é obrigatório.`, ICON.file);
+  toast(`A IA leu 200 currículos em ${num(8.4, 1)} s. ${aptos} atendem o que é obrigatório.`, ICON.spark);
 }
 function marcar(c, tr) {
   if (st.fase !== 'rank') return;
@@ -143,7 +143,7 @@ function marcar(c, tr) {
   tr.querySelector('.chk').innerHTML = st.sel.has(c.i) ? ICON.check : '';
   botao();
 }
-function botao() { $('#btChamar').innerHTML = `${ICON.whats}<span>Chamar os ${st.sel.size} no WhatsApp</span>`; }
+function botao() { $('#btChamar').innerHTML = `${ICON.spark}<span>IA chama os ${st.sel.size} no WhatsApp</span>`; }
 
 function gaveta(c) {
   const q = {
@@ -155,12 +155,29 @@ function gaveta(c) {
   $('#gav').innerHTML = `<div class="row"><button class="btn sm ghost" id="gvX">Fechar</button><span class="sp"></span><span class="badge ${c.ok ? 'acc' : 'bad'}">${c.ok ? `${c.pos}º no ranking` : c.motivo}</span></div>
     <div class="row" style="margin:16px 0 4px;gap:12px">${av(c).replace('class="av"', 'class="av" style="width:48px;height:48px;font-size:16px;')}<div><h2>${c.nome}</h2><div class="muted">${c.idade} anos · ${c.bairro} · ${c.tel}</div></div></div>
     <div class="muted mono" style="font-size:12px;margin:10px 0 6px">${c.arq}</div>
+    <div class="ia-nota" style="margin:4px 0 10px"><span class="ia-tag">IA</span><span>${porque(c)}</span></div>
+    <div class="gv-sub">O que a IA achou no currículo</div>
     <div class="gv-r"><b>Ensino médio</b><span class="badge ${c.medio === 'médio' || c.medio === 'superior' ? 'ok' : 'bad'}">${c.medio === 'superior' ? 'superior em curso' : c.medio}</span></div>
     <div class="gv-r"><b>Escala 6x1</b><span class="badge ${c.escala ? 'ok' : 'bad'}">${c.escala ? 'disponível' : 'não topa'}</span></div>
     ${REQ.filter((r) => r.peso).map((r) => `<div class="gv-r"><b>${r.nome}</b><span class="n">${num(c.p[r.id] * r.peso / 10, 1)} / ${num(r.peso / 10, 1)}</span><div class="bar"><i style="width:${c.p[r.id] * 100}%"></i></div><q>${q[r.id]}</q></div>`).join('')}
-    <div class="row" style="margin-top:16px"><b style="font-size:15px">Nota</b><span class="sp"></span><b class="mono" style="font-size:22px;color:var(--acc)">${c.ok ? num(c.nota, 1) : '—'}</b></div>`;
+    <div class="row" style="margin-top:16px"><b style="font-size:15px">Nota da IA</b><span class="sp"></span><b class="mono" style="font-size:22px;color:var(--acc)">${c.ok ? num(c.nota, 1) : '—'}</b></div>`;
   $('#gav').hidden = false;
   $('#gvX').onclick = () => ($('#gav').hidden = true);
+}
+
+function porque(c) {
+  const pn = c.nome.split(' ')[0];
+  if (!c.ok) return `Tirei ${pn} do ranking porque ${c.motivo === 'não topa escala 6x1' ? 'escreveu no currículo que não pode trabalhar em escala 6x1, e a vaga exige' : c.motivo === 'sem ensino médio' ? 'não tem ensino médio completo, que a vaga pede como obrigatório' : 'ainda está cursando o ensino médio, e a vaga pede completo'}. O resto do currículo eu guardei para outras vagas.`;
+  const fortes = [], fracos = [];
+  if (c.p.atend >= .8) fortes.push(`${exp(c).split(' · ')[0]} atendendo cliente na ${c.empresa}`); else if (!c.meses) fracos.push('é o primeiro emprego'); else fracos.push(`pouca experiência com atendimento (${exp(c).split(' · ')[0]})`);
+  if (c.caixa) fortes.push('já operou caixa'); else fracos.push('não citou caixa');
+  if (c.p.dist >= .8) fortes.push(`mora perto (${num(c.km, 1)} km)`); else if (c.p.dist < .4) fracos.push(`mora longe (${num(c.km, 1)} km)`);
+  if (c.curso === 'sim') fortes.push('tem o curso de balconista'); else if (c.curso === 'cursando') fortes.push('está fazendo o curso de balconista');
+  let t = `Dei ${num(c.nota, 1)} para ${pn}.`;
+  if (fortes.length) t += ` Pesou a favor: ${fortes.join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
+  if (fracos.length) t += ` Tirou ponto: ${fracos.join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
+  if (c.pos <= 12) t += ' Está entre as 12 que eu chamaria primeiro.';
+  return t;
 }
 
 /* ---------- funil e WhatsApp ---------- */
@@ -197,7 +214,7 @@ function agenda() {
 const tela = () => $('#tela');
 const barraSt = () => `<div class="status"><span>${hora(new Date())}</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="#111" fill="none" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111"/></svg></span></div>`;
 function listaWa(fila) {
-  tela().innerHTML = `${barraSt()}<div class="wa-top"><b>Conversas</b><span class="sp"></span><span class="badge" style="background:#e7fce9;color:#027a48">RH · Vida Plena</span></div><div class="wa-lista" id="wl"></div>`;
+  tela().innerHTML = `${barraSt()}<div class="wa-top"><b>Conversas</b><span class="sp"></span><span class="badge" style="background:#e7fce9;color:#027a48">assistente de RH · IA</span></div><div class="wa-lista" id="wl"></div>`;
   if (!fila) $('#wl').innerHTML = `<div class="wa-vazio">${ICON.whats}<span>Os candidatos chamados aparecem aqui.</span></div>`;
 }
 function linha(c, txt, t, nova = false) {
@@ -206,18 +223,24 @@ function linha(c, txt, t, nova = false) {
   if (!el) { el = h(`<div class="wl" data-i="${c.i}">${html}</div>`); $('#wl').prepend(el); } else { el.innerHTML = html; $('#wl').prepend(el); }
 }
 async function conversa(c, slot) {
-  tela().innerHTML = `${barraSt()}<div class="wa-h">${av(c)}<div><b>${c.nome}</b><small>online</small></div></div><div class="wa-b" id="waB"></div><div class="wa-in"><div></div><i></i></div>`;
+  tela().innerHTML = `${barraSt()}<div class="wa-h">${av(c)}<div><b>${c.nome}</b><small>online · conversa com a assistente de RH</small></div></div><div class="wa-b" id="waB"></div><div class="wa-in"><div></div><i></i></div>`;
   const b = $('#waB');
   const m = (t, eu) => { const el = h(`<div class="wa-m ${eu ? 'eu' : ''}">${t}<span class="hr">${hora(new Date())}</span></div>`); b.appendChild(el); b.scrollTop = b.scrollHeight; };
   const pn = c.nome.split(' ')[0];
-  m(`Oi, ${pn}! Aqui é a Patrícia, do RH da Farmácia Vida Plena. Seu currículo foi um dos selecionados para Atendente de farmácia na loja do Setor Oeste.`, true);
+  const dig = async (ms) => { const d = h('<div class="wa-m" style="padding:9px 12px;color:#667085">digitando…</div>'); b.appendChild(d); b.scrollTop = b.scrollHeight; await sleep(ms); d.remove(); };
+  m(`Oi, ${pn}! Sou a assistente do RH da Farmácia Vida Plena. Li seu currículo e você foi ${c.fem ? 'uma das selecionadas' : 'um dos selecionados'} para Atendente de farmácia na loja do Setor Oeste.`, true);
   await sleep(1100);
   m(`Você pode vir para uma conversa rápida? Tenho quarta (07/01) às 9h ou 10h20, ou quinta (08/01) às 14h.`, true);
   await sleep(1300);
-  const dig = h('<div class="wa-m" style="padding:9px 12px;color:#667085">digitando…</div>'); b.appendChild(dig); await sleep(1200); dig.remove();
-  m('Oi, Patrícia! Posso sim. Quarta às 9h', false);
-  await sleep(1000);
-  m(`Marcado: quarta, ${slot.dt}, às 9h. Rua 9, 1.140, Setor Oeste. Traga documento com foto e a carteira de trabalho.`, true);
+  await dig(1300);
+  m('Oi! Posso sim. Quanto é o salário? E é de domingo?', false);
+  await dig(1500);
+  m(`É CLT, R$ 1.980 mais vale-transporte, vale-alimentação e plano de saúde. A escala é 6x1, com uma folga por semana que pode cair no domingo, em rodízio. Qual horário fica melhor?`, true);
+  await sleep(1100);
+  await dig(1000);
+  m('Fechou. Quarta às 9h', false);
+  await dig(900);
+  m(`Marcado: quarta, ${slot.dt}, às 9h. Rua 9, 1.140, Setor Oeste. Traga documento com foto e a carteira de trabalho. Na véspera eu te lembro por aqui.`, true);
   await sleep(900);
   m(c.fem ? 'Obrigada! Estarei lá' : 'Obrigado! Estarei lá', false);
   await sleep(1300);
@@ -226,10 +249,10 @@ async function conversa(c, slot) {
 async function chamar() {
   if (st.fase !== 'rank' || !st.sel.size) return;
   st.fase = 'chamando';
-  $('#btChamar').classList.remove('pulsa'); $('#btChamar').disabled = true; $('#btChamar').innerHTML = '<span class="spin"></span><span>Chamando no WhatsApp…</span>';
+  $('#btChamar').classList.remove('pulsa'); $('#btChamar').disabled = true; $('#btChamar').innerHTML = '<span class="spin"></span><span>A IA está chamando no WhatsApp…</span>';
   const fila = CAND.filter((c) => st.sel.has(c.i)).sort((a, b) => b.nota - a.nota);
   aba('funil'); kanban(fila); agenda();
-  $('#st').className = 'badge acc'; $('#st').innerHTML = '<span class="dot pulse"></span>mandando as mensagens';
+  $('#st').className = 'badge acc'; $('#st').innerHTML = '<span class="dot pulse"></span>a IA está conversando com os candidatos';
   await sleep(600);
   const slots = [...SLOTS];
   const marcar = (c, s, i) => {
@@ -248,7 +271,7 @@ async function chamar() {
   const resto = fila.slice(1);
   for (const c of resto) {
     mover(c, 'cha', '<span class="nt">enviado</span>');
-    linha(c, `<span class="vv">✓✓</span>Oi, ${c.nome.split(' ')[0]}! Aqui é a Patrícia, do RH…`, hora(new Date()));
+    linha(c, `<span class="vv">✓✓</span>Oi, ${c.nome.split(' ')[0]}! Sou a assistente do RH…`, hora(new Date()));
     await sleep(320);
   }
   const ordem = [...resto].sort(() => rnd() - .5);
@@ -263,8 +286,8 @@ async function chamar() {
   }
   st.fase = 'fim';
   $('#btChamar').innerHTML = `${ICON.check}<span>${fila.length} entrevistas marcadas</span>`;
-  $('#st').className = 'badge ok'; $('#st').textContent = 'todos responderam · agenda fechada';
-  toast(`${fila.length} entrevistas marcadas entre quarta e sexta`, ICON.check);
+  $('#st').className = 'badge ok'; $('#st').textContent = 'todos responderam · a IA fechou a agenda';
+  toast(`A IA marcou ${fila.length} entrevistas entre quarta e sexta`, ICON.spark);
 }
 
 function aba(a) {

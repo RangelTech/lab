@@ -127,3 +127,5 @@
 .gv-r .bar { grid-column: 1 / -1; }
 .pulsa { animation: pulsaB 1.4s infinite; }
 @keyframes pulsaB { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--acc) 55%, transparent); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.gv-sub { margin: 6px 0 2px; font-size: 11.5px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
