@@ -177,3 +177,10 @@ img, video, canvas, svg { display: block; max-width: 100%; }
 
 /* Rolagem discreta */
 .scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* selo da IA, igual em todas as telas */
+.ia-tag { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 10.5px; font-weight: 750; letter-spacing: .04em; line-height: 1; padding: 3px 7px; border-radius: 6px; color: #fff; background: linear-gradient(135deg, var(--acc), #7c3aed); white-space: nowrap; }
+.ia-tag svg { width: 11px; height: 11px; }
+.ia-tag.soft { color: color-mix(in oklab, var(--acc) 80%, #000); background: var(--acc-soft); font-weight: 650; letter-spacing: 0; }
+.ia-nota { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); border: 1px solid color-mix(in oklab, var(--acc) 28%, var(--line)); background: linear-gradient(180deg, var(--acc-soft), transparent 140%); }
+.ia-nota b { color: var(--ink); font-weight: 600; }

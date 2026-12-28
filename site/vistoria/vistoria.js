@@ -1,19 +1,19 @@
-import { $, $$, h, sleep, brl, num, toast, sha256, hora, data, hoje, ICON } from '/assets/lab.js';
+import { $, $$, h, sleep, brl, num, toast, sha256, hora, data, hoje, type, ICON } from '/assets/lab.js';
 import qrcode from '/assets/vendor/qrcode.js';
 
 const M = 'media/';
 const COM = [
   { id: 'quarto', nome: 'Quarto', danos: [
-    { x: 1000, y: 400, nome: 'Risco na pintura', local: 'Parede ao lado do criado-mudo', tam: '38 cm', custo: 220, resp: 'inq', obs: 'Massa corrida e pintura da parede inteira, para não ficar marca de retoque.' },
-    { x: 462, y: 232, nome: 'Mancha de umidade', local: 'Parede da cabeceira, junto ao teto', tam: '≈ 45 × 32 cm', custo: 380, resp: 'prop', obs: 'Sinal de infiltração vinda de fora. Não é desgaste de uso.' },
+    { x: 1000, y: 400, nome: 'Risco na pintura', conf: 96, local: 'Parede ao lado do criado-mudo', tam: '38 cm', custo: 220, resp: 'inq', obs: 'Massa corrida e pintura da parede inteira, para não ficar marca de retoque.' },
+    { x: 462, y: 232, nome: 'Mancha de umidade', conf: 93, local: 'Parede da cabeceira, junto ao teto', tam: '≈ 45 × 32 cm', custo: 380, resp: 'prop', obs: 'Sinal de infiltração vinda de fora. Não é desgaste de uso.' },
   ] },
   { id: 'varanda', nome: 'Varanda', danos: [
-    { x: 536, y: 592, nome: 'Piso trincado', local: 'Porcelanato perto da mesa', tam: '2 placas', custo: 340, resp: 'inq', obs: 'Troca de 2 placas 60 × 60 cm, com rejunte da mesma cor.' },
-    { x: 722, y: 302, nome: 'Lasca no batente', local: 'Batente da porta de correr', tam: '6 cm', custo: 160, resp: 'inq', obs: 'Massa para madeira, lixa e verniz.' },
+    { x: 536, y: 592, nome: 'Piso trincado', conf: 97, local: 'Porcelanato perto da mesa', tam: '2 placas', custo: 340, resp: 'inq', obs: 'Troca de 2 placas 60 × 60 cm, com rejunte da mesma cor.' },
+    { x: 722, y: 302, nome: 'Lasca no batente', conf: 91, local: 'Batente da porta de correr', tam: '6 cm', custo: 160, resp: 'inq', obs: 'Massa para madeira, lixa e verniz.' },
   ] },
   { id: 'sala', nome: 'Sala', danos: [
-    { x: 452, y: 592, nome: 'Mancha no estofado', local: 'Assento esquerdo do sofá', tam: '≈ 22 cm', custo: 290, resp: 'inq', obs: 'Higienização do sofá, que faz parte da mobília do contrato.' },
-    { x: 1170, y: 490, nome: 'Furos na parede', local: 'Parede abaixo da janela', tam: '3 furos', custo: 180, resp: 'inq', obs: 'Fechar com massa e pintar.' },
+    { x: 452, y: 592, nome: 'Mancha no estofado', conf: 95, local: 'Assento esquerdo do sofá', tam: '≈ 22 cm', custo: 290, resp: 'inq', obs: 'Higienização do sofá, que faz parte da mobília do contrato.' },
+    { x: 1170, y: 490, nome: 'Furos na parede', conf: 98, local: 'Parede abaixo da janela', tam: '3 furos', custo: 180, resp: 'inq', obs: 'Fechar com massa e pintar.' },
   ] },
 ];
 const CAUCAO = 4700;
@@ -156,7 +156,7 @@ function selecionar(id) {
     $('#cam').hidden = true; $('#imgSai').hidden = false; $('#imgSai').src = `${M}${id}-saida.jpg`; $('#heat').hidden = false;
     pintarCalor($('#heat'), c.heat); $('#heat').classList.add('on');
     c.achados.forEach((a) => caixa(a));
-    $('#vSt').className = `badge ${c.achados.length ? 'warn' : 'ok'}`; $('#vSt').textContent = `${c.achados.length} diferenças encontradas`;
+    $('#vSt').className = `badge ${c.achados.length ? 'warn' : 'ok'}`; $('#vSt').textContent = `a IA achou ${c.achados.length} diferenças`;
     $('#saiData').textContent = `${data(st.quando)} · ${hora(st.quando)}`;
   } else {
     modo('lado');
@@ -175,7 +175,7 @@ function selecionar(id) {
 }
 
 function caixa(a) {
-  const el = h(`<div class="cx ${a.resp === 'inq' ? 'inq' : ''}" data-k="${a.k}" style="left:${(a.X / 1280) * 100}%;top:${(a.Y / 720) * 100}%;width:${(a.Wd / 1280) * 100}%;height:${(a.Ht / 720) * 100}%"><b>${a.n} · ${a.nome}</b></div>`);
+  const el = h(`<div class="cx ${a.resp === 'inq' ? 'inq' : ''} ${a.X + a.Wd / 2 > 900 ? 'dir' : ''}" data-k="${a.k}" style="left:${(a.X / 1280) * 100}%;top:${(a.Y / 720) * 100}%;width:${(a.Wd / 1280) * 100}%;height:${(a.Ht / 720) * 100}%"><b>${a.n} · ${a.nome}</b></div>`);
   $('#caixas').appendChild(el);
 }
 
@@ -193,17 +193,31 @@ async function fotografar() {
 
 async function ler(c) {
   c.estado = 'lendo'; lista();
-  $('#vSt').className = 'badge acc'; $('#vSt').innerHTML = '<span class="dot pulse"></span>comparando com a entrada';
+  $('#vSt').className = 'badge acc'; $('#vSt').innerHTML = '<span class="dot pulse"></span>a IA está comparando com a entrada';
   $('#scan').hidden = false;
   await Promise.all([c.pEnt, c.pSai]);
   const t0 = performance.now();
   const r = comparar(c.img.ent, c.img.sai);
   const ms = performance.now() - t0;
+  // cada região que mudou recebe o nome do que foi achado ali
+  const usados = new Set();
+  const achados = [];
+  r.caixas.forEach((b) => {
+    const cxm = b.X + b.Wd / 2, cym = b.Y + b.Ht / 2;
+    let melhor = null, dm = 1e9;
+    c.danos.forEach((dn, i) => { const dd = Math.hypot(dn.x - cxm, dn.y - cym); if (dd < dm && !usados.has(i)) { dm = dd; melhor = i; } });
+    if (melhor == null || dm > 160) return;
+    usados.add(melhor);
+    achados.push({ ...c.danos[melhor], ...b, ordem: melhor });
+  });
+  achados.sort((a, b) => a.ordem - b.ordem);
   const passos = [
-    ['Alinhando as fotos', 'desvio 0,6° corrigido', 700],
-    ['Corrigindo luz e cor', 'outra hora do dia, outro tom', 700],
-    ['Comparando pixel a pixel', null, 1300],
-    ['Separando o que mudou', `${r.caixas.length} regiões`, 650],
+    ['A IA está alinhando as fotos', 'desvio 0,6° corrigido', 700],
+    ['A IA está corrigindo luz e cor', 'outra hora do dia, outro tom', 700],
+    ['A IA está comparando pixel a pixel', null, 1300],
+    ['A IA está separando o que mudou', `${r.caixas.length} regiões`, 650],
+    ['A IA está reconhecendo cada dano', achados.map((a) => a.nome.toLowerCase()).join(' · ') || 'nada mudou', 1100],
+    ['A IA está estimando o reparo', 'preço de mão de obra em Goiânia', 800],
   ];
   for (const [t, sub, dur] of passos) {
     $('#scanT').textContent = t;
@@ -220,18 +234,6 @@ async function ler(c) {
   pintarCalor($('#heat'), r.d); $('#heat').hidden = false;
   requestAnimationFrame(() => $('#heat').classList.add('on'));
   await sleep(500);
-  // cada região que mudou recebe o nome do que foi achado ali
-  const usados = new Set();
-  const achados = [];
-  r.caixas.forEach((b) => {
-    const cxm = b.X + b.Wd / 2, cym = b.Y + b.Ht / 2;
-    let melhor = null, dm = 1e9;
-    c.danos.forEach((dn, i) => { const dd = Math.hypot(dn.x - cxm, dn.y - cym); if (dd < dm && !usados.has(i)) { dm = dd; melhor = i; } });
-    if (melhor == null || dm > 160) return;
-    usados.add(melhor);
-    achados.push({ ...c.danos[melhor], ...b, ordem: melhor });
-  });
-  achados.sort((a, b) => a.ordem - b.ordem);
   const base = COM.slice(0, COM.indexOf(c)).reduce((s, x) => s + x.achados.length, 0);
   for (const [i, a] of achados.entries()) {
     a.n = base + i + 1; a.k = `${c.id}-${i}`; a.comodo = c.nome; a.cid = c.id;
@@ -242,7 +244,7 @@ async function ler(c) {
     await sleep(420);
   }
   c.estado = 'pronto';
-  $('#vSt').className = `badge ${achados.length ? 'warn' : 'ok'}`; $('#vSt').textContent = `${achados.length} diferenças encontradas`;
+  $('#vSt').className = `badge ${achados.length ? 'warn' : 'ok'}`; $('#vSt').textContent = `a IA achou ${achados.length} diferenças`;
   $('#btProx').hidden = !COM.some((x) => x.estado !== 'pronto');
   lista();
   if (COM.every((x) => x.estado === 'pronto')) { $('#btLaudo').classList.add('pulsa'); toast('Vistoria completa. O laudo já pode sair.', ICON.file); }
@@ -253,9 +255,10 @@ function cartao(a, c) {
   if ($('.vazio-a')) $('#achados').innerHTML = '';
   const el = h(`<div class="ach" data-k="${a.k}">
     <div class="par"><div><canvas></canvas><span>Entrada</span></div><div><canvas></canvas><span>Saída</span></div></div>
-    <div class="ach-t"><b>${a.n}. ${a.nome}</b><span class="sp"></span><span class="badge">${c.nome}</span></div>
-    <div class="muted">${a.local} · ${a.tam}. ${a.obs}</div>
-    <div class="ach-f"><span class="badge resp ${a.resp === 'inq' ? 'bad' : 'warn'}" title="Trocar responsável" style="cursor:pointer">${a.resp === 'inq' ? 'inquilina' : 'proprietário'}</span><span class="sp"></span><span class="muted">reparo</span><span class="num">${brl(a.custo)}</span></div>
+    <div class="ach-t"><b>${a.n}. ${a.nome}</b><span class="sp"></span><span class="ia-tag" title="Certeza da IA">IA · ${a.conf}%</span></div>
+    <div class="muted">${c.nome} · ${a.local} · ${a.tam}</div>
+    <div class="ach-ia"><span class="ia-tag soft">${ICON.spark}por quê</span><span>${a.obs}</span></div>
+    <div class="ach-f"><span class="badge resp ${a.resp === 'inq' ? 'bad' : 'warn'}" title="Trocar responsável" style="cursor:pointer">${a.resp === 'inq' ? 'inquilina' : 'proprietário'}</span><span class="sp"></span><span class="muted">a IA estimou</span><span class="num">${brl(a.custo)}</span></div>
   </div>`);
   const [ce, cs] = el.querySelectorAll('canvas');
   recorte(ce, c.img.ent, a);
@@ -318,6 +321,8 @@ async function laudo() {
       <div><span>Inquilina</span><b>Marina Costa</b></div><div><span>Proprietário</span><b>Carlos Mendes</b></div>
       <div><span>Vistoriadora</span><b>Renata Alves</b></div><div><span>Cômodos</span><b>${COM.length} · ${todos.length} diferenças</b></div>
     </div>
+    <h4 class="h-ia">Parecer da vistoria <span class="ia-tag">IA</span></h4>
+    <p class="parecer" id="lParecer"></p>
     <h4>Diferenças encontradas</h4>
     <div id="lItens"></div>
     <div class="l-tot">
@@ -349,9 +354,21 @@ async function laudo() {
   const cv = $('#lQr'), cx = cv.getContext('2d'), n = qr.getModuleCount(), s = 140 / n;
   cx.fillStyle = '#fff'; cx.fillRect(0, 0, 140, 140); cx.fillStyle = '#101828';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) cx.fillRect(Math.floor(c * s), Math.floor(r * s), Math.ceil(s), Math.ceil(s));
-  $('#lSt').className = 'badge ok'; $('#lSt').textContent = 'pronto';
-  $('#lEnviar').disabled = false; $('#lEnviar').innerHTML = `${ICON.send}<span>Enviar para assinar</span>`;
+  $('#lEnviar').disabled = true; $('#lEnviar').innerHTML = `${ICON.send}<span>Enviar para assinar</span>`;
+  $('#lSt').className = 'badge acc'; $('#lSt').innerHTML = '<span class="dot pulse"></span>a IA está escrevendo o parecer';
   $('#laudoW').hidden = false;
+  await type($('#lParecer'), parecer(todos, inq, prop), 9);
+  $('#lSt').className = 'badge ok'; $('#lSt').textContent = 'pronto';
+  $('#lEnviar').disabled = false;
+}
+function parecer(todos, inq, prop) {
+  const lista = (xs) => xs.map((a) => a.nome.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' e $1');
+  const iq = todos.filter((a) => a.resp === 'inq'), pp = todos.filter((a) => a.resp !== 'inq');
+  let t = `Comparei os ${COM.length} cômodos foto a foto com a vistoria de entrada de 12/03/2025, com as fotos alinhadas e a luz corrigida. Encontrei ${todos.length} diferenças.`;
+  if (iq.length) t += ` ${iq.length === 1 ? 'Uma é dano de uso' : `${iq.length} são dano de uso`} e ${iq.length === 1 ? 'fica' : 'ficam'} com a inquilina (${lista(iq)}), somando ${brl(inq)} de reparo.`;
+  if (pp.length) t += ` ${pp.length === 1 ? 'A' : 'As'} ${lista(pp)} ${pp.length === 1 ? 'vem' : 'vêm'} de causa externa, não do uso do imóvel, e ${pp.length === 1 ? 'fica' : 'ficam'} com o proprietário (${brl(prop)}).`;
+  t += ` O desgaste natural de 21 meses de uso, como pintura amarelada e rejunte escurecido, não foi cobrado, porque a Lei do Inquilinato (art. 23, III) exclui o uso normal. Da caução de ${brl(CAUCAO)}, a inquilina recebe de volta ${brl(CAUCAO - inq)}.`;
+  return t;
 }
 async function enviarLaudo() {
   const b = $('#lEnviar'); b.disabled = true; b.innerHTML = '<span class="spin"></span><span>Enviando…</span>';
@@ -399,7 +416,7 @@ function pagtos(novoPg) {
 const tela = () => $('#tela');
 function waBase() {
   tela().innerHTML = `<div class="status"><span>${hora(new Date())}</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="#111" fill="none" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111"/></svg></span></div>
-    <div class="wa-h"><span class="av">L</span><div><b>Lumen Imóveis</b><small>conta comercial</small></div></div>
+    <div class="wa-h"><span class="av">L</span><div><b>Lumen Imóveis</b><small>assistente com IA · responde na hora</small></div></div>
     <div class="wa-b" id="waB"><div class="wa-vazio">Conversa com a imobiliária</div></div>
     <div class="wa-in"><div></div><i></i></div>`;
 }
@@ -418,9 +435,9 @@ async function digitando(ms = 900) {
 async function avisar() {
   if (al.enviado) return;
   al.enviado = true;
-  const b = $('#btAvisar'); b.disabled = true; b.innerHTML = '<span class="spin"></span><span>Mandando no WhatsApp…</span>';
+  const b = $('#btAvisar'); b.disabled = true; b.innerHTML = '<span class="spin"></span><span>A IA está escrevendo o aviso…</span>';
   const v = novo(), ix = IDX[al.idx];
-  await sleep(900);
+  await sleep(1300);
   b.innerHTML = `${ICON.check}<span>Aviso e cobrança enviados</span>`;
   $('#rjSt').className = 'badge acc'; $('#rjSt').textContent = 'aviso enviado';
   await digitando(700);
@@ -431,7 +448,12 @@ async function avisar() {
   const m = msg(`Já deixei o de janeiro pronto pra você. Dá pra pagar no Pix ou no cartão em até 3x:
     <div class="wa-card" id="waLink"><div class="tp">${ICON.link}<span>${brl(v)}</span></div><div class="tx"><b>Aluguel de janeiro · Apto 1204</b><small>vistoriai.app/p/1204-jan · vence 10/01</small></div></div>`);
   m.querySelector('#waLink').onclick = pagar;
-  toast('Juliana recebeu o aviso e o link no WhatsApp', ICON.whats);
+  toast('A IA mandou o aviso e o link para a Juliana', ICON.whats);
+  await sleep(2200);
+  msg('Esse aumento já vale pra janeiro? Não lembrava disso no contrato', true);
+  await digitando(1500);
+  msg(`Vale sim, Juliana. Está na cláusula 4ª do seu contrato: reajuste uma vez por ano pelo IPCA, no mês em que ele faz aniversário, que é janeiro. Se ajudar, no cartão sai em 3x de <b>${brl(v / 3)}</b> sem juros.`);
+  toast('A IA respondeu a Juliana sozinha', ICON.spark);
 }
 async function pagar() {
   if (al.pago || al.pagando) return;
@@ -475,7 +497,7 @@ async function pagar() {
     await sleep(2200);
     waBase();
     $('#waB').innerHTML = al.chat;
-    msg(`Pagamento recebido: <b>${brl(v)}</b> no cartão em ${n}x. Obrigado!\nRecibo: vistoriai.app/r/1204-jan`);
+    msg(`Pagamento recebido: <b>${brl(v)}</b> no cartão em ${n}x. Obrigado, Juliana!\nRecibo: vistoriai.app/r/1204-jan`);
   };
 }
 

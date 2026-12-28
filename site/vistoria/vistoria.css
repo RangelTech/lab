@@ -67,6 +67,7 @@
 .cx { position: absolute; border: 2px solid #f59e0b; border-radius: 6px; box-shadow: 0 0 0 9999px rgba(0,0,0,0); animation: cxIn .45s var(--ease) both; }
 .cx.inq { border-color: #f43f5e; }
 .cx b { position: absolute; left: -2px; top: -24px; height: 20px; padding: 0 7px; border-radius: 6px; background: #f43f5e; color: #fff; font-size: 11px; font-weight: 650; display: flex; align-items: center; white-space: nowrap; }
+.cx.dir b { left: auto; right: -2px; }
 .cx:not(.inq) b { background: #f59e0b; color: #1f1300; }
 .cx.foco { outline: 3px solid rgba(255,255,255,.9); outline-offset: 2px; }
 @keyframes cxIn { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
@@ -196,3 +197,8 @@
 }
 #btLaudo.pulsa { animation: pulsaB 1.4s infinite; }
 @keyframes pulsaB { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--acc) 55%, transparent); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.ach-ia { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+.ach-ia .ia-tag { margin-top: 1px; }
+.folha .h-ia { display: flex; align-items: center; gap: 8px; }
+.folha .parecer { margin: 0; padding: 12px 14px; border-radius: 10px; background: #f0fdfa; border: 1px solid #99f6e4; color: #134e4a; line-height: 1.55; min-height: 3em; }

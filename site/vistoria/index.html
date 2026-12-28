@@ -57,7 +57,7 @@
               <div class="alinha" id="alinha"><span class="dot pulse"></span><span id="alinhaT">Alinhe com a foto da entrada</span></div>
               <button class="disparo" id="disparo" title="Tirar foto"><span></span></button>
             </div>
-            <div class="scan" id="scan" hidden><i></i><div class="scan-c"><span class="spin"></span><b id="scanT">Alinhando as fotos</b><span class="mono num" id="scanN"></span></div></div>
+            <div class="scan" id="scan" hidden><i></i><div class="scan-c"><span class="ia-tag">IA</span><span class="spin"></span><b id="scanT">A IA está alinhando as fotos</b><span class="mono num" id="scanN"></span></div></div>
             <div class="flash" id="flash"></div>
             <figcaption><span class="tag sai">Saída</span><span class="mono" id="saiData">agora</span></figcaption>
           </figure>
@@ -77,8 +77,8 @@
       </div>
 
       <aside class="card achados">
-        <div class="card-h"><h3>O que mudou</h3><span class="sp"></span><span class="badge" id="nAch">0</span></div>
-        <div class="ach-l scroll" id="achados"><div class="vazio-a">As diferenças aparecem aqui, com a foto de antes e depois.</div></div>
+        <div class="card-h"><h3>O que a IA encontrou</h3><span class="sp"></span><span class="badge" id="nAch">0</span></div>
+        <div class="ach-l scroll" id="achados"><div class="vazio-a">Tire a foto da saída. A IA compara com a entrada, reconhece cada dano, diz de quem é e quanto custa.</div></div>
         <div class="tot">
           <div class="kv"><span>Reparos por conta da inquilina</span><b class="num" id="tInq">R$ 0,00</b></div>
           <div class="kv"><span>Por conta do proprietário</span><b class="num" id="tProp">R$ 0,00</b></div>
@@ -120,9 +120,10 @@
             <div class="rj-l">
               <div class="kv"><span>Inquilino</span><b>Juliana Prado</b></div>
               <div class="kv"><span>Índice no contrato</span><b>IPCA (cláusula 4ª)</b></div>
+              <div class="ia-nota" style="margin-top:10px"><span class="ia-tag">IA</span><span>Li o contrato do Apto 1204: a <b>cláusula 4ª</b> manda reajustar todo ano pelo IPCA, no mês em que o contrato faz aniversário. Já fiz a conta e escrevo o aviso para a Juliana.</span></div>
               <div class="kv"><span>Primeira cobrança com reajuste</span><b>10/01/2027</b></div>
             </div>
-            <button class="btn pri lg w" id="btAvisar">Avisar a inquilina e mandar a cobrança</button>
+            <button class="btn pri lg w" id="btAvisar">IA avisa a inquilina e manda a cobrança</button>
           </div>
         </div>
         <div class="card">
