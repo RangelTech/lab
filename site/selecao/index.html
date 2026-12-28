@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Selecionaí · Atendente de farmácia</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="selecao.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="m15.5 11 2 2 4-4"/></svg></span>
+      Selecionaí <small>Farmácia Vida Plena</small>
+    </div>
+    <nav class="nav"><a class="on" href="#">Vagas</a><a href="#">Candidatos</a><a href="#">Entrevistas</a><a href="#">Modelos</a></nav>
+    <span class="sp"></span>
+    <span class="badge acc"><span class="dot"></span>3 vagas abertas</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#ddd6fe,#a78bfa);color:#2e1065">PS</span>
+  </header>
+
+  <main class="main grid">
+    <aside class="vaga card">
+      <div class="card-b">
+        <div class="up">Vaga</div>
+        <h1 class="h1" style="font-size:19px;margin:4px 0 2px">Atendente de farmácia</h1>
+        <div class="muted">3 vagas · Loja Setor Oeste · CLT · R$ 1.980 + benefícios</div>
+      </div>
+      <div class="sep" style="margin:0"></div>
+      <div class="card-b">
+        <div class="row" style="margin-bottom:10px"><b style="font-size:13.5px">O que a vaga pede</b><span class="sp"></span><span class="faint" style="font-size:12px">peso</span></div>
+        <div id="reqs" class="reqs"></div>
+      </div>
+      <div class="sep" style="margin:0"></div>
+      <div class="card-b funil" id="funilN">
+        <div><span>Currículos</span><b class="num" id="nRec">0</b></div>
+        <div><span>Atendem o obrigatório</span><b class="num" id="nAt">0</b></div>
+        <div><span>Chamados</span><b class="num" id="nCh">0</b></div>
+        <div><span>Entrevistas marcadas</span><b class="num acc-t" id="nEnt">0</b></div>
+      </div>
+    </aside>
+
+    <section class="centro">
+      <div class="row barra">
+        <div class="seg" id="abas"><button class="on" data-a="rank">Ranking</button><button data-a="funil">Funil</button></div>
+        <span class="badge" id="st">nenhum currículo ainda</span>
+        <span class="sp"></span>
+        <button class="btn pri" id="btChamar" hidden></button>
+      </div>
+
+      <div id="aRank" class="card painel">
+        <div class="drop" id="drop">
+          <div class="drop-i"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></div>
+          <b>Solte os currículos aqui</b>
+          <span class="muted">PDF, Word ou foto. Pode ser a pasta inteira, do jeito que chegou no e-mail e no WhatsApp.</span>
+          <button class="btn pri lg" id="btSubir">Escolher arquivos</button>
+        </div>
+        <div class="lendo" id="lendo" hidden>
+          <div class="lendo-h"><span class="spin"></span><b id="lendoT">Lendo currículos</b><span class="sp"></span><span class="mono num" id="lendoN">0 de 200</span></div>
+          <div class="bar"><i id="lendoB" style="width:0"></i></div>
+          <div class="fluxo scroll" id="fluxo"></div>
+        </div>
+        <div class="rank" id="rank" hidden>
+          <table class="table" id="tab"><thead></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <div id="aFunil" class="funil-v" hidden>
+        <div class="kan" id="kan"></div>
+        <div class="card agenda">
+          <div class="card-h"><h3>Agenda de entrevistas</h3><span class="badge" id="agN">0 de 12</span><span class="sp"></span><span class="muted" style="font-size:12.5px">Rua 9, 1.140 · Setor Oeste</span></div>
+          <div class="ag-g" id="agenda"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="lado">
+      <div class="phone"><div class="island"></div><div class="screen" id="tela"></div></div>
+    </aside>
+  </main>
+</div>
+<div class="gaveta" id="gav" hidden></div>
+<script type="module" src="selecao.js"></script>
+</body>
+</html>

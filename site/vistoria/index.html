@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vistoriaí · Vistoria de saída</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="vistoria.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.6"/></svg></span>
+      Vistoriaí <small>Lumen Imóveis</small>
+    </div>
+    <nav class="nav" id="nav"><button class="on" data-v="vist">Vistorias</button><button data-v="alug">Aluguéis</button><a href="#">Imóveis</a><a href="#">Laudos</a></nav>
+    <span class="sp"></span>
+    <span class="badge acc"><span class="dot"></span>38 imóveis na carteira</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#99f6e4,#2dd4bf);color:#134e4a">RA</span>
+  </header>
+
+  <main class="main" id="vVist">
+    <div class="topo">
+      <div>
+        <div class="up">Vistoria de saída</div>
+        <h1 class="h1">Apto 302 · Residencial Ipê Amarelo</h1>
+        <div class="muted">Rua das Acácias, 418 · Setor Bueno, Goiânia · inquilina Marina Costa · proprietário Carlos Mendes</div>
+      </div>
+      <span class="sp"></span>
+      <div class="prog"><span id="progT">0 de 3 cômodos</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
+      <button class="btn pri lg" id="btLaudo" disabled>Gerar laudo</button>
+    </div>
+
+    <div class="grid">
+
+      <div class="col-v">
+      <div class="comodos" id="lista"></div>
+      <section class="card viewer">
+        <div class="card-h">
+          <h3 id="vTit">Quarto</h3><span class="badge" id="vSt">aguardando foto da saída</span>
+          <span class="sp"></span>
+          <div class="seg" id="modo"><button class="on" data-m="lado">Lado a lado</button><button data-m="desl">Deslizar</button></div>
+        </div>
+        <div class="palco" id="palco">
+          <figure class="ft" id="fEnt"><img id="imgEnt" alt=""><figcaption><span class="tag">Entrada</span><span class="mono">12/03/2025 · 09:41</span></figcaption></figure>
+          <figure class="ft" id="fSai">
+            <img id="imgSai" alt="" hidden>
+            <canvas id="heat" hidden></canvas>
+            <div class="caixas" id="caixas"></div>
+            <div class="cam" id="cam">
+              <img id="camVivo" alt="">
+              <img id="camFant" alt="">
+              <div class="mira"><i></i><i></i><i></i><i></i></div>
+              <div class="alinha" id="alinha"><span class="dot pulse"></span><span id="alinhaT">Alinhe com a foto da entrada</span></div>
+              <button class="disparo" id="disparo" title="Tirar foto"><span></span></button>
+            </div>
+            <div class="scan" id="scan" hidden><i></i><div class="scan-c"><span class="spin"></span><b id="scanT">Alinhando as fotos</b><span class="mono num" id="scanN"></span></div></div>
+            <div class="flash" id="flash"></div>
+            <figcaption><span class="tag sai">Saída</span><span class="mono" id="saiData">agora</span></figcaption>
+          </figure>
+          <div class="desl" id="desl" hidden>
+            <img id="dEnt" alt=""><div class="d-sai" id="dSaiW"><img id="dSai" alt=""></div>
+            <div class="d-bar" id="dBar"><span>‹ ›</span></div>
+            <span class="tag d-l">Entrada</span><span class="tag sai d-r">Saída</span>
+          </div>
+        </div>
+        <div class="v-foot">
+          <div class="leg"><span class="lg-h"></span>quanto mais quente, mais mudou</div>
+          <span class="sp"></span>
+          <span class="muted dica-t">Mesmo ângulo da entrada. A luz é corrigida e a comparação é pixel a pixel.</span>
+          <button class="btn" id="btProx" hidden>Próximo cômodo</button>
+        </div>
+      </section>
+      </div>
+
+      <aside class="card achados">
+        <div class="card-h"><h3>O que mudou</h3><span class="sp"></span><span class="badge" id="nAch">0</span></div>
+        <div class="ach-l scroll" id="achados"><div class="vazio-a">As diferenças aparecem aqui, com a foto de antes e depois.</div></div>
+        <div class="tot">
+          <div class="kv"><span>Reparos por conta da inquilina</span><b class="num" id="tInq">R$ 0,00</b></div>
+          <div class="kv"><span>Por conta do proprietário</span><b class="num" id="tProp">R$ 0,00</b></div>
+          <div class="kv"><span>Caução depositada</span><b class="num">R$ 4.700,00</b></div>
+          <div class="kv dev"><span>Devolver à inquilina</span><b class="num" id="tDev">R$ 4.700,00</b></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <main class="main" id="vAlug" hidden>
+    <div class="topo">
+      <div>
+        <div class="up">Carteira do proprietário</div>
+        <h1 class="h1">Aluguéis de Carlos Mendes</h1>
+        <div class="muted">3 imóveis · cobrança e reajuste automáticos</div>
+      </div>
+      <span class="sp"></span>
+      <div class="kpi"><span class="up">Recebido em dezembro</span><b class="num">R$ 6.920,00</b></div>
+      <div class="kpi"><span class="up">Em atraso</span><b class="num ok-t">R$ 0,00</b></div>
+    </div>
+    <div class="grid-a">
+      <section class="col-a">
+        <div class="card">
+          <div class="card-h"><h3>Imóveis</h3></div>
+          <table class="table" id="imoveis"></table>
+        </div>
+        <div class="card reaj">
+          <div class="card-h"><h3>Reajuste anual · Apto 1204</h3><span class="badge warn" id="rjSt">vence em janeiro</span><span class="sp"></span>
+            <div class="seg" id="indice"><button class="on" data-i="ipca">IPCA</button><button data-i="igpm">IGP-M</button></div></div>
+          <div class="card-b">
+            <div class="rj-g">
+              <div class="rj-c"><span class="up">Aluguel atual</span><b class="num">R$ 2.350,00</b><span class="muted">desde jan/2026</span></div>
+              <div class="rj-op">×</div>
+              <div class="rj-c"><span class="up" id="rjIdxN">IPCA 12 meses</span><b class="num" id="rjIdx">4,46%</b><span class="muted">dez/25 a nov/26</span></div>
+              <div class="rj-op">=</div>
+              <div class="rj-c fin"><span class="up">Novo aluguel</span><b class="num" id="rjNovo">R$ 2.454,81</b><span class="muted" id="rjDif">+ R$ 104,81 por mês</span></div>
+            </div>
+            <div class="rj-l">
+              <div class="kv"><span>Inquilino</span><b>Juliana Prado</b></div>
+              <div class="kv"><span>Índice no contrato</span><b>IPCA (cláusula 4ª)</b></div>
+              <div class="kv"><span>Primeira cobrança com reajuste</span><b>10/01/2027</b></div>
+            </div>
+            <button class="btn pri lg w" id="btAvisar">Avisar a inquilina e mandar a cobrança</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Pagamentos do Apto 1204</h3></div>
+          <table class="table" id="pagtos"></table>
+        </div>
+      </section>
+      <section class="lado-a">
+        <div class="phone"><div class="island"></div><div class="screen" id="tela"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="laudo-w" id="laudoW" hidden>
+  <div class="laudo-bar">
+    <b>Laudo de vistoria de saída</b><span class="badge ok" id="lSt">pronto</span><span class="sp"></span>
+    <button class="btn" id="lFechar">Voltar</button>
+    <button class="btn" id="lPdf">Baixar PDF</button>
+    <button class="btn pri" id="lEnviar">Enviar para assinar</button>
+  </div>
+  <div class="laudo scroll" id="laudo"></div>
+</div>
+<script type="module" src="vistoria.js"></script>
+</body>
+</html>
