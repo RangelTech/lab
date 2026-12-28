@@ -24,7 +24,7 @@
 
   <main class="main grid">
     <section class="card chat">
-      <div class="card-h"><span class="ia"></span><h3>Conta o combinado</h3><span style="flex:1"></span><span class="badge">áudio ou texto</span></div>
+      <div class="card-h"><span class="ia"></span><h3>Assistente de contratos</h3><span class="ia-tag">IA</span></div>
       <div class="msgs scroll" id="msgs">
         <div class="msg bot in">Me conta o que você combinou: com quem, o quê, quanto, como paga e o prazo. Eu escrevo o contrato e mando pra pessoa assinar no celular.</div>
       </div>
@@ -39,12 +39,12 @@
     <section class="doc-col">
       <div class="row" style="margin-bottom:12px">
         <div class="seg" id="tabs"><button class="on" data-v="doc">Contrato</button><button data-v="cert">Certificado</button></div>
-        <span class="badge" id="docSt">rascunho</span>
+        <span class="badge" id="docSt">rascunho</span><span class="ia-tag soft" id="docIa" hidden>escrito pela IA</span>
         <span style="flex:1"></span>
         <button class="btn pri" id="enviar" disabled></button>
       </div>
       <div class="paper scroll" id="paper">
-        <div class="vazio"><div class="vazio-i" id="vazioI"></div><b>O contrato aparece aqui</b><span class="muted">Fale o combinado em até 1 minuto.</span></div>
+        <div class="vazio"><div class="vazio-i" id="vazioI"></div><b>O contrato aparece aqui</b><span class="muted">Fale o combinado em até 1 minuto. A IA entende, escreve as cláusulas e manda para assinar.</span></div>
       </div>
       <div class="paper scroll" id="cert" hidden></div>
     </section>

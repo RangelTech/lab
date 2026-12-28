@@ -70,14 +70,28 @@ async function receber(dur) {
   const barras = Array.from({ length: 34 }, (_, i) => `<i style="height:${5 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) * 15}px"></i>`).join('');
   const m = msg(`<div class="pl"><span class="b">${ICON.play}</span><span class="ondas">${barras}</span><span class="mono" style="font-size:12px">0:${dur}</span></div><div class="tr"></div>`, 'me audio');
   await type(m.querySelector('.tr'), FALA, 8);
-  const p = msg('<span class="think"><i></i><i></i><i></i></span>', 'bot');
-  await sleep(1100);
+  const p = msg('<div class="passos"></div>', 'bot');
+  const PASSOS = [
+    ['Transcrevendo o áudio', `${dur} s · português`],
+    ['Achando as partes', 'Rafael (você) e Carlos Henrique'],
+    ['Lendo valor, pagamento e prazo', `${brl(C.valor)} · 50/50 · 30 dias`],
+    ['Escolhendo o tipo de contrato', 'prestação de serviço'],
+    ['Conferindo o que é arriscado', 'multa sem teto'],
+  ];
+  for (const [t, d] of PASSOS) {
+    const li = h(`<div class="ps"><span class="spin"></span><span><b>${t}</b><small>${d}</small></span></div>`);
+    p.querySelector('.passos').appendChild(li); $('#msgs').scrollTop = 1e6;
+    await sleep(480);
+    li.querySelector('.spin').outerHTML = `<i>${ICON.check}</i>`;
+  }
+  await sleep(350);
   p.innerHTML = `Entendi. Montei um <b>contrato de prestação de serviço</b>:
     <ul><li>Reforma da cozinha para o Carlos Henrique</li><li>${brl(C.valor)}: ${brl(C.entrada)} de entrada e ${brl(C.valor - C.entrada)} na entrega</li>
     <li>30 dias, de ${data(inicio)} a ${data(fim)}</li><li>Material dele, mão de obra sua</li><li>Desconto de R$ 100 por dia de atraso</li></ul>
-    Sugeri limitar o desconto a <b>10% do valor</b> (R$ 850), o comum nesse tipo de contrato.<br><br>
+    <div class="ia-nota" style="margin:8px 0"><span class="ia-tag">IA</span><span>O desconto por atraso estava <b>sem limite</b>: 30 dias de atraso comeriam R$ 3.000. Sugeri um teto de <b>10% do valor</b> (R$ 850), o comum nesse tipo de contrato.</span></div>
     Faltam <b>2 dados</b>: CPF do Carlos e endereço da obra. Peço pra ele preencher na hora de assinar?`;
   ev('Contrato redigido a partir do áudio');
+  $('#docIa').hidden = false;
   await renderDoc();
   acoes([['Sim, ele preenche', liberar], ['Eu digito agora', liberar]]);
 }
