@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lance · replay da quadra no WhatsApp</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="quadra.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10Z"/><path d="M12 3v4M21 10l-5 0M3 10h5M7 20l2.5-5.5M17 20l-2.5-5.5"/></svg></span>
+      Lance <small>Arena Boa Vista · society e areia</small>
+    </div>
+    <nav class="nav"><button class="on">Ao vivo</button><button>Agenda</button><button>Lances</button><button>Câmeras</button></nav>
+    <span class="sp"></span>
+    <span class="badge"><span class="dot" style="color:var(--bad)"></span>3 câmeras gravando</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#bbf7d0,#16a34a);color:#052e16">BV</span>
+  </header>
+
+  <main class="main">
+    <div class="g">
+      <aside class="col-l">
+        <section class="card ag">
+          <div class="card-h"><h3>Agenda de hoje</h3><span class="sp"></span><span class="muted sm">Quadra 2 · society</span></div>
+          <div class="ag-l" id="ag"></div>
+        </section>
+        <section class="card grupo">
+          <div class="card-h"><h3>Na quadra agora</h3><span class="sp"></span><span class="ia-tag soft">a IA sabe pela reserva</span></div>
+          <div class="gr-b">
+            <div class="gr-r"><span class="av">DM</span><div><b>Reserva do Diego</b><small>20:00 às 21:00 · pago no Pix</small></div></div>
+            <div class="gr-j" id="jog"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card palco">
+        <div class="pl-h">
+          <div><div class="up">Quadra 2 · câmera do gol norte</div><h2 id="relogio">20:37:12</h2></div>
+          <span class="sp"></span>
+          <span class="rec"><i></i>gravando</span>
+        </div>
+        <div class="vid">
+          <video id="v" src="media/lance.mp4" muted playsinline loop autoplay preload="auto"></video>
+          <div class="vid-tag" id="vtag"><span class="ia-tag">IA</span><span id="vtTxt">guardando sempre os últimos 30 segundos</span></div>
+          <div class="flash" id="flash"></div>
+        </div>
+        <div class="linha">
+          <div class="ln-h"><span class="up">Últimos 2 minutos</span><span class="sp"></span><span class="muted sm" id="lnTxt">nada é guardado até alguém apertar o botão</span></div>
+          <div class="ln" id="ln"><div class="buf" id="buf"><span>30 s</span></div><div class="agora"></div></div>
+        </div>
+        <div class="base">
+          <button class="botao" id="botao" aria-label="Botão da quadra"><span>REPLAY</span></button>
+          <div class="bt-t"><b>Botão da quadra 2</b><span class="muted">Fica no alambrado, do lado do gol. Apertou, a IA guarda os 30 segundos antes e manda para quem está jogando.</span></div>
+          <div class="passos" id="passos"></div>
+        </div>
+      </section>
+
+      <section class="card fones">
+        <div class="card-h"><h3>WhatsApp de quem jogou</h3><span class="sp"></span><span class="badge" id="fSt">nenhum lance ainda</span></div>
+        <div class="fs" id="fs"></div>
+        <div class="fim" id="fim"><button class="btn w" id="btFim">Encerrar o jogo e mandar os melhores lances</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="module" src="quadra.js"></script>
+</body>
+</html>
