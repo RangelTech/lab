@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reserva das Paineiras · loteamento em 3D</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="loteamento.css">
+<script type="importmap">{ "imports": { "three": "/assets/vendor/three/three.webgpu.js", "three/webgpu": "/assets/vendor/three/three.webgpu.js", "three/tsl": "/assets/vendor/three/three.tsl.js", "three/addons/": "/assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div class="app">
+  <canvas id="c"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg></span>
+      Reserva das Paineiras <small>condomínio de lotes · 622 lotes</small>
+    </div>
+    <span class="sp"></span>
+    <button class="btn carro" id="btCarro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-5h9L18 17"/><path d="M4 17v2M20 17v2"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>Dirigir pelo condomínio</button>
+    <div class="seg" id="hora"><button data-m="dia" class="on">Dia</button><button data-m="tarde">Fim de tarde</button><button data-m="noite">Noite</button></div>
+  </header>
+
+  <div class="leg glass">
+    <div class="lg-h"><span class="sinc"><i></i>planilha de vendas · atualizada agora</span></div>
+    <div class="lg-l">
+      <span><i style="background:#22c55e"></i>Livre <b class="num" id="nL">0</b></span>
+      <span><i style="background:#f59e0b"></i>Reservado <b class="num" id="nR">0</b></span>
+      <span><i style="background:#9ca3af"></i>Vendido <b class="num" id="nV">0</b></span>
+    </div>
+  </div>
+
+  <div class="dica glass" id="dica">Clique num lote verde ou pergunte para a IA</div>
+
+  <aside class="painel glass" id="painel">
+    <section class="pn-ia">
+      <div class="pn-h"><span class="ia-tag">IA</span><b>Corretora com IA</b><span class="sp"></span><span class="muted sm">lê a planilha e o terreno</span></div>
+      <div class="perg" id="perg" contenteditable="true" spellcheck="false">Quero um lote perto do lago, com sol da manhã na sala, para uma casa térrea de 3 quartos. Tenho até R$ 180 mil.</div>
+      <button class="btn pri lg w" id="btIa"></button>
+      <div class="passos" id="passos"></div>
+      <div class="resp" id="resp" hidden></div>
+    </section>
+    <section class="pn-lote" id="lote" hidden></section>
+  </aside>
+
+  <div id="rots"></div><div id="marcas"></div>
+  <div class="hud" id="hud" hidden>
+    <canvas id="mini" width="220" height="220"></canvas>
+    <div class="velo"><b id="vel">0</b><small>km/h</small></div>
+    <div class="teclas glass"><b>W A S D</b> dirige · <b>espaço</b> freia <button class="btn sm" id="btSairCarro">Sair do carro</button></div>
+  </div>
+
+  <div class="dentro glass" id="dentro" hidden>
+    <span class="ia-tag">IA</span><span id="dTxt">Sala de 28 m² com a janela para o lago</span>
+    <button class="btn sm" id="btSair">Sair da casa</button>
+  </div>
+</div>
+<script type="module" src="loteamento.js"></script>
+</body>
+</html>
