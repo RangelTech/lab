@@ -24,7 +24,7 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
           curl -fs http://127.0.0.1:8080/health
           curl -fs http://127.0.0.1:8080/ | grep -q "Lab"
-          for p in nota carga contrato shape; do curl -fs "http://127.0.0.1:8080/$p/" | grep -q "<title>"; done
+          for p in nota carga contrato shape planta loteamento previsao visao/gado visao/caixa quadra licitacao selecao vistoria bolo google; do curl -fs "http://127.0.0.1:8080/$p/" | grep -q "<title>"; done
           curl -fsI http://127.0.0.1:8080/assets/vendor/three/three.module.js | grep -qi "javascript"
           docker rm -f fumaca
       - name: Empacotar
