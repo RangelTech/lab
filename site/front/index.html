@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Refino · tira a cara de IA do seu site</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="front.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9z"/></svg></span>
+      Refino <small>front-end com IA</small>
+    </div>
+    <span class="sp"></span>
+    <span class="badge"><span class="dot" style="color:var(--acc)"></span>skill Front Premium · padrão dos maiores front-ends do Brasil</span>
+    <span class="avatar" style="background:linear-gradient(135deg,#d9f99d,#4d7c0f);color:#1a2e05">LR</span>
+  </header>
+
+  <main class="main">
+    <div class="barra">
+      <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>brasaepao.site</span></div>
+      <button class="btn pri lg pulsa" id="btDiag"></button>
+    </div>
+
+    <div class="g">
+      <section class="nav-wrap">
+        <div class="browser">
+          <div class="b-top"><i></i><i></i><i></i><span>Brasa &amp; Pão · hamburgueria</span></div>
+          <div class="b-vp" id="vp">
+            <!-- ANTES: o site que todo gerador entrega -->
+            <div class="site antes" id="antes">
+              <nav class="a-nav"><b>🍔 Brasa&amp;Pão</b><span>Início</span><span>Sobre</span><span>Serviços</span><span>Contato</span><button>Começar agora ✨</button></nav>
+              <section class="a-hero" data-pin="1">
+                <span class="a-pill" data-pin="2">✨ Novidade · Inovação em sabor</span>
+                <h1 data-pin="3">Transforme seus momentos com <em>sabor inigualável</em> 🚀</h1>
+                <p>Na Brasa&amp;Pão, acreditamos que cada refeição é uma jornada única. Oferecemos soluções gastronômicas inovadoras que elevam sua experiência a um novo patamar.</p>
+                <div class="a-bts"><button class="a-b1" data-pin="5">Descubra mais →</button><button class="a-b2">Saiba mais</button></div>
+              </section>
+              <section class="a-cards" data-pin="4">
+                <div><span>⚡</span><b>Qualidade Premium</b><p>Ingredientes selecionados com excelência para você.</p></div>
+                <div><span>💎</span><b>Sabor Único</b><p>Uma experiência gastronômica que transforma.</p></div>
+                <div><span>🤝</span><b>Atendimento</b><p>Compromisso com a satisfação do cliente.</p></div>
+              </section>
+              <section class="a-foot" data-pin="6"><b>Pronto para transformar sua experiência?</b><button class="a-b1">Entre em contato ✨</button></section>
+            </div>
+
+            <!-- DEPOIS: no padrão premium -->
+            <div class="site depois" id="depois">
+              <nav class="d-nav"><b>Brasa <span>&amp;</span> Pão</b><span>Cardápio</span><span>Onde fica</span><span>Horários</span><a>Pedir no WhatsApp</a></nav>
+              <section class="d-hero">
+                <div class="d-tx">
+                  <small>Hamburgueria de bairro · Vila Mariana · desde 2019</small>
+                  <h1>Smash de costela,<br>na chapa de ferro.</h1>
+                  <p>Blend moído toda manhã, pão brioche da padaria da esquina e cheddar inglês. Sai em 12 minutos.</p>
+                  <div class="d-bts"><a class="d-b1">Ver o cardápio</a><span class="d-nota"><b>4,8</b> de nota em 2.317 avaliações</span></div>
+                </div>
+                <div class="d-img"><img src="/cardapio/media/foto2.jpg" alt=""><span class="d-tag">Smash duplo · R$ 38,90</span></div>
+              </section>
+              <section class="d-menu">
+                <div class="d-mh"><b>Mais pedidos esta semana</b><span>preço do balcão, sem taxa</span></div>
+                <div class="d-it"><img src="/cardapio/media/foto1.jpg" alt=""><div><b>Smash duplo da casa</b><p>2 smash 90 g, cheddar, salada, brioche</p></div><i>R$ 38,90</i></div>
+                <div class="d-it"><img src="/cardapio/media/foto3.jpg" alt=""><div><b>Bacon e cebola</b><p>160 g, bacon da casa, cebola na chapa</p></div><i>R$ 35,90</i></div>
+              </section>
+              <section class="d-foot"><div><b>Rua do Ferro, 418 · Vila Mariana</b><span>terça a domingo · 18h às 23h30</span></div><a class="d-b1">Pedir no WhatsApp</a></section>
+            </div>
+            <div class="pins" id="pins"></div>
+            <div class="scan" id="scan" hidden></div>
+            <div class="divisor" id="div" hidden><span>antes</span><i></i><span>depois</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card lado">
+        <div class="card-h"><h3 id="ladoT">Diagnóstico</h3><span class="sp"></span><span class="ia-tag soft">IA</span></div>
+        <div class="medidor" id="med">
+          <div class="m-n"><b id="pct">--</b><span>cara de IA</span></div>
+          <div class="m-bar"><i id="mbar"></i></div>
+          <small id="mtx">Cole o site e a IA aponta tudo que denuncia site feito no automático.</small>
+        </div>
+        <div class="achados scroll" id="ach"></div>
+        <div class="acao" id="acao" hidden></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script type="module" src="front.js"></script>
+</body>
+</html>
