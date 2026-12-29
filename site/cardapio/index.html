@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cardápio Vivo · o prato em 3D na mesa do cliente</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="cardapio.css">
+<script type="importmap">{ "imports": { "three": "/assets/vendor/three/three.webgpu.js", "three/webgpu": "/assets/vendor/three/three.webgpu.js", "three/tsl": "/assets/vendor/three/three.tsl.js", "three/addons/": "/assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div class="app">
+  <canvas id="c"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 0-16 0z"/><path d="M3 14h18"/><path d="M5 17h14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3z"/></svg></span>
+      Cardápio Vivo <small>Brasa &amp; Pão · hamburgueria artesanal</small>
+    </div>
+    <span class="sp"></span>
+    <span class="chip"><span class="dot" style="color:#22c55e"></span>18 mesas com QR · cardápio no ar</span>
+  </header>
+
+  <aside class="dono card">
+    <div class="up">Novo prato no cardápio</div>
+    <h2>Smash duplo da casa</h2>
+    <div class="fotos" id="fotos">
+      <figure><img src="media/foto1.jpg" alt=""><figcaption>frente</figcaption></figure>
+      <figure><img src="media/foto2.jpg" alt=""><figcaption>lado</figcaption></figure>
+      <figure><img src="media/foto3.jpg" alt=""><figcaption>de cima</figcaption></figure>
+    </div>
+    <small class="dica-f">3 fotos tiradas com o celular, no balcão</small>
+    <div class="kv2">
+      <label>Preço<b>R$ 38,90</b></label>
+      <label>Categoria<b>Hambúrgueres</b></label>
+    </div>
+    <button class="btn pri lg w pulsa" id="btGerar"></button>
+    <ol class="passos" id="passos" hidden></ol>
+  </aside>
+
+  <div class="hud" id="hud" hidden>
+    <span class="ia-tag">IA</span><b id="hudT">a IA está montando o prato em 3D</b>
+  </div>
+  <div class="ar" id="ar" hidden>
+    <div class="ar-top"><span class="chip escuro"><span class="dot" style="color:#22c55e"></span>câmera do celular · mesa 12</span></div>
+    <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+    <div class="ar-bt"><span>tamanho real · 12 cm</span><span>arraste para girar</span></div>
+  </div>
+  <div class="vistas" id="vistas" hidden>
+    <button class="on" data-v="estudio">Estúdio</button><button data-v="mesa">Na mesa do cliente</button>
+  </div>
+
+  <aside class="cel">
+    <div class="phone">
+      <div class="scr" id="scr">
+        <div class="m-top"><b>Brasa &amp; Pão</b><small>mesa 12 · peça pelo celular</small></div>
+        <div class="m-cats"><span class="on">Hambúrgueres</span><span>Porções</span><span>Bebidas</span><span>Sobremesas</span></div>
+        <div class="m-list" id="mlist">
+          <div class="pr"><img src="media/foto1.jpg" alt="" class="esc"><div><b>Clássico da casa</b><small>Blend 160 g, queijo prato, salada e maionese da casa.</small><i>R$ 31,90</i></div></div>
+          <div class="pr"><img src="media/foto3.jpg" alt="" class="esc"><div><b>Bacon e cebola</b><small>Blend 160 g, bacon crocante, cebola na chapa e cheddar.</small><i>R$ 35,90</i></div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+<script type="module" src="cardapio.js"></script>
+</body>
+</html>
