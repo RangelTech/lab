@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Linha Reta · da planta ao 3D com IA</title>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="planta.css">
+<script type="importmap">{ "imports": { "three": "/assets/vendor/three/three.webgpu.js", "three/webgpu": "/assets/vendor/three/three.webgpu.js", "three/tsl": "/assets/vendor/three/three.tsl.js", "three/addons/": "/assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div class="app">
+  <canvas id="c"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3h18v18z"/><path d="M3 12h8v9"/><path d="M11 3v5"/><path d="M15 12h6"/></svg></span>
+      Linha Reta <small>arquitetura com IA</small>
+    </div>
+    <span class="sp"></span>
+    <div class="seg" id="vista" hidden><button data-v="2d">Planta</button><button data-v="3d" class="on">3D</button></div>
+    <div class="seg" id="pav" hidden><button data-p="0">Térreo</button><button data-p="1">Superior</button><button data-p="2" class="on">Casa inteira</button></div>
+    <div class="seg" id="hora"><button data-m="dia" class="on">Dia</button><button data-m="noite">Noite</button></div>
+  </header>
+
+  <div class="papel" id="papel" hidden>
+    <div class="pp-h"><b>Sobrado 3 quartos</b><span class="muted">terreno 12 × 25 m · escala 1:100</span><span class="sp"></span><span class="ia-tag">IA</span><span class="muted sm">desenhado agora</span></div>
+    <svg id="svg" viewBox="0 0 900 610" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="kpis glass" id="kpis" hidden>
+    <div><span>Terreno</span><b>12 × 25 m</b></div>
+    <div><span>Área construída</span><b id="kA">0 m²</b></div>
+    <div><span>Quartos</span><b>3 · 1 suíte</b></div>
+    <div><span>Banheiros</span><b>3 + lavabo</b></div>
+    <div><span>Vagas</span><b>2</b></div>
+    <div><span>Obra estimada</span><b id="kO">R$ 0</b></div>
+  </div>
+
+  <aside class="painel glass" id="painel">
+    <section class="pn-ia">
+      <div class="pn-h"><span class="ia-tag">IA</span><b>Arquiteta com IA</b><span class="sp"></span><span class="muted sm">planta, 3D e orçamento</span></div>
+      <div class="perg" id="perg" contenteditable="true" spellcheck="false">Terreno de 12 × 25 m. Quero um sobrado com 3 quartos, sendo uma suíte com closet e varanda, sala integrada com a cozinha americana, garagem para 2 carros e área gourmet com piscina.</div>
+      <button class="btn pri lg w" id="btGerar"></button>
+      <div class="passos" id="passos"></div>
+      <div class="resp" id="resp" hidden></div>
+    </section>
+  </aside>
+
+  <div id="rots"></div>
+  <div class="dica glass" id="dica">O cliente descreve a casa. A IA desenha a planta e monta o 3D mobiliado.</div>
+</div>
+<script type="module" src="planta.js"></script>
+</body>
+</html>
